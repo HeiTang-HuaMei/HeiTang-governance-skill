@@ -5,18 +5,33 @@ import json
 from pathlib import Path
 
 from .core import (
+    append_heartbeat,
     audit_completion,
     check_truth_surface,
     init_longrun,
     judge_external_integration,
+    plan_stability_gate,
     run_evidence_gate,
+    summarize_gate,
     validate_longrun,
 )
 
 
+OK_STATUSES = {
+    "passed",
+    "real_integration",
+    "reference_only",
+    "needs_strengthening",
+    "deferred",
+    "env_blocked",
+    "baseline_reused",
+    "not_impacted",
+}
+
+
 def emit(data: dict) -> int:
     print(json.dumps(data, ensure_ascii=False, indent=2))
-    return 0 if data.get("status") in {"passed", "real_integration", "reference_only", "needs_strengthening"} else 1
+    return 0 if data.get("status") in OK_STATUSES else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,37 +40,69 @@ def main(argv: list[str] | None = None) -> int:
 
     audit = sub.add_parser("audit-completion")
     audit.add_argument("--target", required=True)
+    audit.add_argument("--output")
 
     init = sub.add_parser("init-longrun")
-    init.add_argument("--target", required=True)
+    init.add_argument("--task-id", default="task")
+    init.add_argument("--item", default="current-item")
+    init.add_argument("--output")
+    init.add_argument("--target")
 
     validate = sub.add_parser("validate-longrun")
-    validate.add_argument("--target", required=True)
+    validate.add_argument("--state-dir")
+    validate.add_argument("--target")
+
+    heartbeat = sub.add_parser("append-heartbeat")
+    heartbeat.add_argument("--state-dir", required=True)
+    heartbeat.add_argument("--phase", required=True)
+    heartbeat.add_argument("--status", required=True)
 
     gate = sub.add_parser("run-evidence-gate")
     gate.add_argument("--name", required=True)
     gate.add_argument("--command", required=True)
-    gate.add_argument("--output-dir", default=".evidence_gate")
+    gate.add_argument("--output")
+    gate.add_argument("--output-dir")
+    gate.add_argument("--status")
+    gate.add_argument("--baseline-id")
+    gate.add_argument("--env-required")
+
+    summarize = sub.add_parser("summarize-gate")
+    summarize.add_argument("--gate-dir", required=True)
 
     external = sub.add_parser("judge-external-integration")
     external.add_argument("--target", required=True)
+    external.add_argument("--output")
+
+    stability = sub.add_parser("plan-stability-gate")
+    stability.add_argument("--change-manifest", required=True)
+    stability.add_argument("--output", required=True)
 
     truth = sub.add_parser("check-truth-surface")
     truth.add_argument("--target", required=True)
+    truth.add_argument("--output")
 
     args = parser.parse_args(argv)
     if args.action == "audit-completion":
-        return emit(audit_completion(Path(args.target)))
+        return emit(audit_completion(Path(args.target), Path(args.output) if args.output else None))
     if args.action == "init-longrun":
-        return emit(init_longrun(Path(args.target)))
+        output = args.output or args.target
+        return emit(init_longrun(Path(output), args.task_id, args.item))
     if args.action == "validate-longrun":
-        return emit(validate_longrun(Path(args.target)))
+        state_dir = args.state_dir or args.target
+        return emit(validate_longrun(Path(state_dir)))
+    if args.action == "append-heartbeat":
+        return emit(append_heartbeat(Path(args.state_dir), args.phase, args.status))
     if args.action == "run-evidence-gate":
-        return emit(run_evidence_gate(args.name, args.command, Path(args.output_dir)))
+        output = args.output or args.output_dir or ".evidence_gate"
+        return emit(run_evidence_gate(args.name, args.command, Path(output), args.status, args.baseline_id, args.env_required))
+    if args.action == "summarize-gate":
+        return emit(summarize_gate(Path(args.gate_dir)))
     if args.action == "judge-external-integration":
-        return emit(judge_external_integration(Path(args.target)))
+        return emit(judge_external_integration(Path(args.target), Path(args.output) if args.output else None))
+    if args.action == "plan-stability-gate":
+        return emit(plan_stability_gate(Path(args.change_manifest), Path(args.output)))
     if args.action == "check-truth-surface":
-        return emit(check_truth_surface(Path(args.target)))
+        return emit(check_truth_surface(Path(args.target), Path(args.output) if args.output else None))
     return 2
 
 

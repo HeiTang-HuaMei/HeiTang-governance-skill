@@ -4,7 +4,9 @@ Reusable governance skills distilled from Codex project-operation failure modes:
 
 This is not a business runtime project. It does not depend on HeiTang KB Forge and does not modify Project_01.
 
-## Phase 1 Scope
+Status: v0.2 dogfood-ready alpha.
+
+## v0.2 Scope
 
 - `heitang-codex-completion-auditor`
 - `heitang-codex-longrun-guard`
@@ -22,6 +24,9 @@ heitang-governance validate-longrun --target .tmp/longrun
 heitang-governance run-evidence-gate --name compile --command "python -m compileall src"
 heitang-governance judge-external-integration --target examples/external_integration/real
 heitang-governance check-truth-surface --target .
+heitang-governance append-heartbeat --state-dir .tmp/longrun --phase resume --status recovered
+heitang-governance summarize-gate --gate-dir .evidence_gate
+heitang-governance plan-stability-gate --change-manifest examples/stability/change_manifest.json --output .tmp/stability
 ```
 
 ## Validation

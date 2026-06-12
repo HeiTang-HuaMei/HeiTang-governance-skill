@@ -1,0 +1,9 @@
+{
+  "changed_files": [
+    "src/heitang_governance/core.py",
+    "docs/USAGE.md",
+    "tests/test_cli.py"
+  ],
+  "baseline_id": "baseline-2026-06-12",
+  "release_candidate": false
+}

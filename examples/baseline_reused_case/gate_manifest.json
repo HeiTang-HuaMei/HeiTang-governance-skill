@@ -1,0 +1,6 @@
+{
+  "name": "baseline",
+  "command": "python --version",
+  "status": "baseline_reused",
+  "baseline_id": "baseline-2026-06-12"
+}

@@ -1,0 +1,14 @@
+{
+  "registry": true,
+  "contract": true,
+  "adapter": true,
+  "runtime_evidence": true,
+  "checks": {
+    "install": true,
+    "import": true,
+    "execute": true,
+    "input": true,
+    "output": true,
+    "failure": true
+  }
+}

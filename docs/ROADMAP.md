@@ -8,6 +8,11 @@
 - Minimal CLI.
 - Minimal tests and examples.
 
+## v0.2
+
+- Dogfood-ready alpha governance skills.
+- Runnable reports for completion, long-run, evidence, external integration, stability, and truth surface checks.
+
 ## Later
 
 - Richer schemas.

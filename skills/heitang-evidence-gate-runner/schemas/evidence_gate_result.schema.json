@@ -5,7 +5,7 @@
   "properties": {
     "name": {"type": "string"},
     "status": {
-      "enum": ["passed", "failed", "deferred", "env_blocked", "baseline_reused", "invalid_claim"]
+      "enum": ["passed", "failed", "deferred", "env_blocked", "tool_unavailable", "baseline_reused", "invalid_claim", "not_impacted"]
     },
     "exitcode": {"type": "integer"},
     "log_head": {"type": "array"},

@@ -1,0 +1,7 @@
+{
+  "registry": true,
+  "contract": true,
+  "adapter": false,
+  "runtime_evidence": false,
+  "checks": {}
+}

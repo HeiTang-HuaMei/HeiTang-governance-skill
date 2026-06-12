@@ -1,0 +1,10 @@
+{
+  "task_id": "task",
+  "status": "active",
+  "current_item": "item",
+  "next_action": "continue",
+  "completed_steps": [],
+  "pending_steps": ["item"],
+  "known_blockers": [],
+  "updated_at": 0
+}

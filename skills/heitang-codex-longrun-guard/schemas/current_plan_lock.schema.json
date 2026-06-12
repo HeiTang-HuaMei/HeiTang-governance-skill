@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["task_id", "current_item", "locked"],
+  "properties": {
+    "task_id": {"type": "string"},
+    "current_item": {"type": "string"},
+    "locked": {"type": "boolean"}
+  }
+}

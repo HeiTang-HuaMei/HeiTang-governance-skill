@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["status","selected_tests"],"properties":{"status":{"enum":["passed","deferred","not_impacted"]},"selected_tests":{"type":"array"}}}

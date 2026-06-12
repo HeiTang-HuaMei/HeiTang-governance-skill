@@ -2,6 +2,8 @@
 
 本项目把 Codex 协作中的治理问题抽象成可复用 Skill：完成审计、长任务守护、证据门禁，以及外部接入、稳定性门禁、truth surface 同步规则包。
 
+本项目状态：v0.2 dogfood-ready alpha。
+
 本项目不是业务项目，不依赖 KB Forge runtime，不修改 Project_01，不接外部 API，不做 UI。
 
 ## 第一阶段

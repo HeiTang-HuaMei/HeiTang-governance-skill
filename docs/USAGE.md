@@ -7,4 +7,7 @@ heitang-governance validate-longrun --target .tmp/longrun
 heitang-governance run-evidence-gate --name unit --command "python -m pytest"
 heitang-governance judge-external-integration --target examples/external_integration/real
 heitang-governance check-truth-surface --target .
+heitang-governance append-heartbeat --state-dir .tmp/longrun --phase resume --status recovered
+heitang-governance summarize-gate --gate-dir .evidence_gate
+heitang-governance plan-stability-gate --change-manifest examples/stability/change_manifest.json --output .tmp/stability
 ```

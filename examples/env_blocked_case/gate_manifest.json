@@ -1,0 +1,5 @@
+{
+  "name": "env-check",
+  "command": "python --version",
+  "env_required": "missing.local.env"
+}

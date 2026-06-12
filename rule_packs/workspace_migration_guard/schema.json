@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["status","boundary_checks"],"properties":{"status":{"enum":["passed","failed","invalid_claim"]},"boundary_checks":{"type":"array"}}}

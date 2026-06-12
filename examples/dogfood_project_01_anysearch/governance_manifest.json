@@ -1,0 +1,9 @@
+{
+  "registry": true,
+  "contract": false,
+  "adapter": false,
+  "runtime_evidence": false,
+  "checks": {
+    "rating_only": true
+  }
+}

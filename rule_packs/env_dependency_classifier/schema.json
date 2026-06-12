@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["status","dependencies"],"properties":{"status":{"enum":["passed","env_blocked","tool_unavailable"]},"dependencies":{"type":"array"}}}

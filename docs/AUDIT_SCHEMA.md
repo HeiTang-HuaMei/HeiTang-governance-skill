@@ -14,5 +14,7 @@ Evidence gate statuses:
 - `failed`
 - `deferred`
 - `env_blocked`
+- `tool_unavailable`
 - `baseline_reused`
 - `invalid_claim`
+- `not_impacted`

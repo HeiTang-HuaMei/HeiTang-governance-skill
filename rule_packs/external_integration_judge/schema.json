@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["status", "layers", "reasons"],
+  "properties": {
+    "status": {"enum": ["real_integration", "needs_strengthening", "reference_only", "stop_integration", "invalid_claim"]},
+    "layers": {"type": "object"},
+    "reasons": {"type": "array"}
+  }
+}

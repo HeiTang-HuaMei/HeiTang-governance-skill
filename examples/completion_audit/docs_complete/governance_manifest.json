@@ -1,0 +1,11 @@
+{
+  "layers": {
+    "L1_docs": true,
+    "L2_data": true,
+    "L3_implementation": false,
+    "L4_entrypoint": false,
+    "L5_tests": false,
+    "L6_evidence": false,
+    "L7_governance": true
+  }
+}
