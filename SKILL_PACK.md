@@ -2,7 +2,7 @@
 
 Version: `0.5.0-alpha`
 
-Stage: `local_rc_hardening_alpha`
+Stage: `cli_first_multi_adapter_governance_pack_alpha`
 
 Entrypoint: `heitang-governance`
 
@@ -28,4 +28,6 @@ Included rule packs:
 
 Release flags: stable `false`, release ready `false`, GitHub ready `false`, PyPI ready `false`.
 
-Known limits: v0.6 is local release-candidate hardening alpha, not a formal release.
+Product positioning: CLI-first governance toolkit with multi-adapter rule exports.
+
+The `heitang-governance` CLI is the only real execution entrypoint. Codex, Claude, and generic folders contain rules, checklists, usage notes, and offline smoke scripts. They are not plugins or platform-native integrations.

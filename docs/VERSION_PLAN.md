@@ -29,3 +29,9 @@ This version produces local wheel, source tarball, zip bundle, checksums, instal
 Status: local release-candidate hardening alpha.
 
 This version verifies detached zip installation, version consistency, artifact reproducibility, and offline recovery. It is not a formal release, stable, production ready, GitHub ready, or PyPI ready.
+
+## v0.7
+
+Status: CLI-first multi-adapter governance pack alpha.
+
+This version exports local governance rules for Codex, Claude, and generic vibe coding agents. The CLI remains the only executable entrypoint. Adapter folders are not plugins or native integrations.

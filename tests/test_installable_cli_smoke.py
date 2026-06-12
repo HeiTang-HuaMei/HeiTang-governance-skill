@@ -34,6 +34,7 @@ def test_major_subcommands_expose_help():
         "check-workspace-memory-lock",
         "check-core-ui-contract",
         "check-version-consistency",
+        "export-skill",
     ]:
         result = run_cli(command, "--help")
         assert result.returncode == 0, command

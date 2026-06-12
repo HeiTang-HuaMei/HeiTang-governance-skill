@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "targets": [
+    "codex",
+    "claude",
+    "generic"
+  ],
+  "frontmatter": "passed",
+  "offline_scripts": "passed",
+  "project_01_files": "absent",
+  "errors": []
+}

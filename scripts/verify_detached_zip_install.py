@@ -42,6 +42,7 @@ def main() -> int:
             for args in [
                 [str(cli), "--help"],
                 [str(cli), "check-version-consistency", "--help"],
+                [str(cli), "export-skill", "--help"],
                 [str(cli), "classify-env-dependency", "--target", str(detached / "examples" / "dogfood_project_01_style_env_blocked")],
             ]:
                 run(args, detached)

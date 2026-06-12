@@ -2,8 +2,8 @@
   "name": "heitang-codex-governance-skills",
   "display_name": "HeiTang Codex Governance Skills",
   "version": "0.5.0-alpha",
-  "stage": "local_rc_hardening_alpha",
-  "description": "Offline-installable Codex governance skill pack with auditable CLI workflows.",
+  "stage": "cli_first_multi_adapter_governance_pack_alpha",
+  "description": "CLI-first governance toolkit with multi-adapter rule exports.",
   "entrypoint": "heitang-governance",
   "commands": [
     "audit-completion",
@@ -20,7 +20,8 @@
     "check-workspace-memory-lock",
     "check-core-ui-contract",
     "classify-env-dependency",
-    "check-release-scope"
+    "check-release-scope",
+    "export-skill"
   ],
   "included_skills": [
     "heitang-codex-completion-auditor",
@@ -50,7 +51,8 @@
   "pypi_ready": false,
   "supported_platforms": ["Windows", "local Python 3.10+"],
   "known_limits": [
-    "Alpha package for local offline smoke validation.",
+    "Alpha CLI toolkit with Codex-compatible, Claude-compatible, and generic rule exports.",
+    "Exports are not plugins or platform-native integrations.",
     "Not stable, release ready, production ready, GitHub ready, or PyPI ready.",
     "Does not scan, audit, or fix Project_01."
   ]

@@ -45,7 +45,7 @@ def verify_zip(zip_path: Path) -> None:
         for name in names:
             if any(token in name for token in FORBIDDEN):
                 raise AssertionError(f"forbidden zip member: {name}")
-        required = ["README.md", "README.zh-CN.md", "CHANGELOG.md", "LICENSE", "pyproject.toml", "src/", "skills/", "rule_packs/", "schemas/", "docs/", "examples/", "tests/", "install/"]
+        required = ["README.md", "README.zh-CN.md", "CHANGELOG.md", "LICENSE", "pyproject.toml", "src/", "skills/", "rule_packs/", "schemas/", "docs/", "examples/", "tests/", "install/", "dist/skills/"]
         for item in required:
             if item.endswith("/"):
                 if not any(name.startswith(item) for name in names):
@@ -73,6 +73,7 @@ def verify_install(wheel: Path) -> None:
         [str(cli), "check-workspace-memory-lock", "--help"],
         [str(cli), "check-core-ui-contract", "--help"],
         [str(cli), "check-version-consistency", "--help"],
+        [str(cli), "export-skill", "--help"],
         [str(cli), "classify-env-dependency", "--target", str(ROOT / "examples" / "dogfood_project_01_style_env_blocked")],
     ]:
         run(args, ROOT)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 - CLI-first Multi-Adapter Governance Pack Alpha
+
+- Added Codex-compatible, Claude-compatible, and generic agent rule exports.
+- Added export manifests and checksum verification.
+- Kept `heitang-governance` as the only executable entrypoint.
+
 ## 0.6.0 - Local Release-Candidate Hardening Alpha
 
 - Added detached zip installation verification.

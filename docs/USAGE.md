@@ -26,4 +26,7 @@ python scripts/verify_release_artifact.py
 python scripts/verify_detached_zip_install.py
 python scripts/check_artifact_reproducibility.py
 heitang-governance check-version-consistency --target . --output artifacts/release/v0.6
+heitang-governance export-skill --target all --output dist/skills
+python scripts/build_skill_exports.py
+python scripts/verify_skill_exports.py
 ```

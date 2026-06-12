@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from .exporter import export_skill
 
 from .core import (
     append_heartbeat,
@@ -116,6 +117,10 @@ def main(argv: list[str] | None = None) -> int:
     version.add_argument("--target", required=True)
     version.add_argument("--output")
 
+    export = sub.add_parser("export-skill")
+    export.add_argument("--target", choices=["codex", "claude", "generic", "all"], required=True)
+    export.add_argument("--output", required=True)
+
     args = parser.parse_args(argv)
     if args.action == "audit-completion":
         return emit(audit_completion(Path(args.target), Path(args.output) if args.output else None))
@@ -152,6 +157,8 @@ def main(argv: list[str] | None = None) -> int:
         return emit(check_release_scope(Path(args.target), Path(args.output) if args.output else None))
     if args.action == "check-version-consistency":
         return emit(check_version_consistency(Path(args.target), Path(args.output) if args.output else None))
+    if args.action == "export-skill":
+        return emit(export_skill(args.target, Path(args.output)))
     return 2
 
 

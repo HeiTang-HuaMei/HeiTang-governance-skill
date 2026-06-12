@@ -4,10 +4,14 @@ Reusable governance skills distilled from Codex project-operation failure modes:
 
 This is not a business runtime project. It does not depend on HeiTang KB Forge and does not modify Project_01.
 
-Status: v0.6 local release-candidate hardening alpha.
+Status: v0.7 CLI-first multi-adapter governance pack alpha.
 
 This is detached zip install verified and offline executable package verified. It is not a formal release, stable, release ready, production ready, GitHub ready, or PyPI ready.
 This repository does not scan, write to, fix, or audit Project_01.
+
+Product positioning: CLI-first governance toolkit with multi-adapter rule exports.
+
+The `heitang-governance` CLI is the only real execution entrypoint. Codex-compatible, Claude-compatible, and generic exports are rules, checklists, snippets, usage notes, and offline smoke scripts. They are not plugins, IDE plugins, automatic installers, or platform-native integrations.
 
 ## v0.2 Scope
 
@@ -45,6 +49,8 @@ python scripts\build_release_artifact.py
 python scripts\verify_release_artifact.py
 python scripts\verify_detached_zip_install.py
 python scripts\check_artifact_reproducibility.py
+python scripts\build_skill_exports.py
+python scripts\verify_skill_exports.py
 .\install\install_local_venv.ps1
 .\install\smoke_windows.ps1
 ```

@@ -40,6 +40,12 @@
 - Version consistency and artifact reproducibility gates.
 - Offline installation recovery guidance.
 
+## v0.7
+
+- CLI-first multi-adapter governance pack alpha.
+- Codex-compatible, Claude-compatible, and generic rule export folders.
+- Export manifests, checksums, and verification.
+
 ## Later
 
 - Richer schemas.
