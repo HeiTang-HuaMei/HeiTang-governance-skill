@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ZIP_PATH = ROOT / "dist" / "HeiTang-Codex-Governance-Skills-v0.5-alpha.zip"
+ZIP_PATH = ROOT / "dist" / "HeiTang-Governance-Skills-v1.0.0.zip"
 OUTPUT = ROOT / "artifacts" / "release" / "v0.6"
 FORBIDDEN = [".git/", "__pycache__/", ".pytest_cache/", ".egg-info/", ".tmp", "runtime_logs/", "local_cache/", "Project_01"]
 
@@ -31,7 +31,7 @@ def main() -> int:
         with tempfile.TemporaryDirectory(prefix="heitang-detached-") as temp_name:
             detached = Path(temp_name)
             archive.extractall(detached)
-            wheels = sorted((detached / "dist").glob("heitang_codex_governance_skills-*.whl"))
+            wheels = sorted((detached / "dist").glob("heitang_governance_skills-*.whl"))
             if not wheels:
                 raise AssertionError("detached wheel missing")
             venv_dir = detached / ".venv"

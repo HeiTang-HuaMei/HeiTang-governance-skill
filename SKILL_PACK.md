@@ -2,7 +2,7 @@
 
 Version: `0.5.0-alpha`
 
-Stage: `project_level_governance_hardening_candidate`
+Stage: `commercial_stable_release`
 
 Entrypoint: `heitang-governance`
 

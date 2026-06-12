@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "no_api_key_patterns": true,
+  "no_private_key": true,
+  "no_cache_dirs": true,
+  "project_01_content_absent": true,
+  "project_01_touched_false": true,
+  "no_tmp_files": true
+}

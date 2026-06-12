@@ -4,7 +4,7 @@ Use only files from the unpacked local bundle.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --no-index .\dist\heitang_codex_governance_skills-0.5.0a0-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install --no-index .\dist\heitang_governance_skills-1.0.0-py3-none-any.whl
 .\.venv\Scripts\heitang-governance.exe --help
 ```
 

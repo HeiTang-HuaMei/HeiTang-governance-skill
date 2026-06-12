@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-ZIP_NAME = "HeiTang-Codex-Governance-Skills-v0.5-alpha.zip"
+ZIP_NAME = "HeiTang-Governance-Skills-v1.0.0.zip"
 EXCLUDE_DIRS = {".git", "__pycache__", ".pytest_cache", ".venv", "runtime_logs", "local_cache"}
 EXCLUDE_SUFFIXES = (".egg-info",)
 
@@ -45,7 +45,7 @@ def build_wheel_and_sdist() -> None:
     DIST.mkdir(exist_ok=True)
     run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--wheel-dir", str(DIST), "."])
     version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
-    base = f"heitang_codex_governance_skills-{version}.tar.gz"
+    base = f"heitang_governance_skills-{version}.tar.gz"
     sdist = DIST / base
     with tarfile.open(sdist, "w:gz") as tar:
         for path in sorted(ROOT.rglob("*")):
@@ -53,7 +53,7 @@ def build_wheel_and_sdist() -> None:
                 continue
             if path.is_relative_to(DIST):
                 continue
-            tar.add(path, arcname=f"heitang_codex_governance_skills-{version}/{path.relative_to(ROOT)}")
+            tar.add(path, arcname=f"heitang_governance_skills-{version}/{path.relative_to(ROOT)}")
 
 
 def build_zip() -> Path:
@@ -83,21 +83,21 @@ def write_checksums() -> list[dict]:
 
 def write_manifest(rows: list[dict]) -> None:
     manifest = {
-        "name": "HeiTang-Codex-Governance-Skills",
-        "version": "0.5-alpha",
-        "package_version": "0.5.0a0",
-        "stage": "six_skill_preventive_core_alpha",
+        "name": "HeiTang-Governance-Skills",
+        "version": "v1.0.0",
+        "package_version": "1.0.0",
+        "stage": "commercial_stable_release",
         "artifacts": rows,
         "offline_capable": True,
         "network_required": False,
-        "stable": False,
-        "release_ready": False,
-        "github_ready": False,
+        "stable": True,
+        "release_ready": True,
+        "github_ready": True,
         "pypi_ready": False,
         "project_01_touch_policy": "forbidden",
     }
     (DIST / "RELEASE_ARTIFACT_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    lines = ["# Release Artifact Manifest", "", "Stage: `six_skill_preventive_core_alpha`", "", "## Artifacts"]
+    lines = ["# Release Artifact Manifest", "", "Stage: `commercial_stable_release`", "", "## Artifacts"]
     lines.extend(f"- `{row['file']}` `{row['sha256']}`" for row in rows)
     (DIST / "RELEASE_ARTIFACT_MANIFEST.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

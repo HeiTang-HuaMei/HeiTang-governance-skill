@@ -84,7 +84,7 @@ def test_manifest_policy_flags(tmp_path):
     assert manifest["offline_capable"] is True
     assert manifest["network_required"] is False
     assert manifest["project_01_touch_policy"] == "forbidden"
-    assert manifest["skill_pack_stage"] == "project_level_governance_hardening_candidate"
+    assert manifest["skill_pack_stage"] == "commercial_stable_release"
 
 
 def test_every_export_declares_cli_and_project_policy(tmp_path):

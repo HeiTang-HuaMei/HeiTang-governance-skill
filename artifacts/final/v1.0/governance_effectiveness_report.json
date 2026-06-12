@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "run_skill_all_available": true,
+  "scope_drift_blocked": true,
+  "docs_only_blocked": true,
+  "missing_exit_code_blocked": true,
+  "reference_only_as_real_blocked": true,
+  "repeated_pitfall_blocked": true,
+  "full_guard_aggregates": true,
+  "before_complete_blocks": true,
+  "longrun_session_created": true
+}

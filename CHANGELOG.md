@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0
+
+- 发布 HeiTang Governance Skills commercial stable release。
+- 冻结版本为 `1.0.0`，stage 为 `commercial_stable_release`。
+- 增加最终版安全、公开仓库、发布产物、治理有效性和双语文档 gate。
+- 准备 GitHub Release 说明与商业上线 checklist。
+
 ## v0.9
 
 - Added safe project-level setup and verification for Codex and Claude Code.

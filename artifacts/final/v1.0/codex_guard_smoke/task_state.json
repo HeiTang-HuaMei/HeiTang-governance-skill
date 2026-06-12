@@ -1,0 +1,10 @@
+{
+  "stage": "prepare",
+  "completed": [],
+  "pending": [
+    "implementation"
+  ],
+  "evidence_paths": [],
+  "next_action": "start implementation",
+  "interruption_status": "running"
+}

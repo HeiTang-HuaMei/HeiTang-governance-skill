@@ -2,11 +2,11 @@
 
 中文 | [English](README.en.md)
 
-HeiTang Governance Skills 是面向 Codex / Claude Code 的项目级 6-Skill AI 编程治理包。它通过任务前预防、执行中 checkpoint、完成前门禁和防重复坑规则，帮助用户减少长任务失控、假完成、漏测试、假接入、目标漂移和重复踩坑。
+HeiTang Governance Skills 是面向 Codex / Claude Code 的项目级 6-Skill AI 编程治理包。它通过 Full Guard Profile、Six-Skill Runtime Gates、LongRun Runtime Controller、QA-grade Evidence & Test Gate 和 Pitfall Memory Pack，帮助用户在任务前、执行中、完成前减少长任务失控、假完成、漏测试、假接入、目标漂移和重复踩坑。
 
 ## 项目定位
 
-这是以 `heitang-governance` CLI 为真实执行入口的本地治理工具包。v0.9 定位为 commercial hardening candidate，v1.0 定位为 commercial stable release。
+这是以 `heitang-governance` CLI 为真实执行入口的本地治理工具包。v1.0.0 是 commercial stable release。
 
 ## 解决什么问题
 
@@ -52,7 +52,7 @@ LongRun Guard 不能绕过平台额度，也不能保证永不出现 429。它�
 
 ## 商用版路线
 
-v0.9 完成项目级治理硬化和双语文档基础。v1.0 commercial stable release 需要通过 security、public repository、release candidate 和 governance effectiveness gates。
+v1.0.0 已完成项目级治理、Six-Skill Runtime Gates、双语文档和商业发布 gate。后续发布应继续通过 security、public repository、release artifact 和 governance effectiveness gates。
 
 ## 安全与隐私
 

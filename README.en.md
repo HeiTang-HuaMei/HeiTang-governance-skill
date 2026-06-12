@@ -2,11 +2,11 @@
 
 [中文](README.md) | English
 
-HeiTang Governance Skills is a project-level six-skill AI coding governance package for Codex and Claude Code. It reduces long-task state loss, unsupported completion claims, missing test evidence, integration overclaims, scope drift, and repeated failure patterns through prevention, checkpoints, and completion gates.
+HeiTang Governance Skills is a project-level six-skill AI coding governance package for Codex and Claude Code. It uses Full Guard Profile, Six-Skill Runtime Gates, LongRun Runtime Controller, QA-grade Evidence & Test Gate, and Pitfall Memory Pack to reduce long-task loss, unsupported completion claims, missing test evidence, integration overclaims, scope drift, and repeated pitfalls before, during, and before completion.
 
 ## Positioning
 
-The `heitang-governance` CLI is the executable entrypoint. v0.9 is a commercial hardening candidate; v1.0 is the commercial stable release target.
+The `heitang-governance` CLI is the executable entrypoint. v1.0.0 is the commercial stable release.
 
 ## Problems Addressed
 
@@ -48,7 +48,7 @@ LongRun Guard does not bypass quota limits or guarantee the absence of 429 respo
 
 ## Commercial Route
 
-v0.9 establishes project-level hardening and bilingual documentation. v1.0 requires security, public repository, release candidate, and governance effectiveness gates.
+v1.0.0 includes project-level governance, Six-Skill Runtime Gates, bilingual documentation, and commercial release gates. Later releases should continue to pass security, public repository, release artifact, and governance effectiveness gates.
 
 ## Security and License
 

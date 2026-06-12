@@ -1,3 +1,3 @@
 """HeiTang Codex governance skills."""
 
-__version__ = "0.5.0a0"
+__version__ = "1.0.0"

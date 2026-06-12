@@ -1,3 +1,3 @@
 # 商用发布
 
-v0.9 是 commercial hardening candidate，建立项目级启用、安全边界和双语公开文档。v1.0 是 Commercial Stable Release，发布前必须通过 security gate、public repository gate、release candidate gate 和 governance effectiveness gate。本页不构成当前发布声明。
+v1.0.0 是 HeiTang Governance Skills 的 Commercial Stable Release。它面向 Codex / Claude Code 项目级 AI 编程治理场景，提供 Full Guard Profile、Six-Skill Runtime Gates、LongRun Runtime Controller、QA-grade Evidence & Test Gate、Pitfall Memory Pack 和双语文档。发布材料仍明确：本项目不是官方插件、不是 marketplace 包、不是云服务，也不能绕过平台额度。

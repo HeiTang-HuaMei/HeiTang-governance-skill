@@ -1,3 +1,3 @@
 # Commercial Release
 
-v0.9 is the commercial hardening candidate, establishing project-level setup, safety boundaries, and bilingual public documentation. v1.0 is the Commercial Stable Release and requires security, public repository, release candidate, and governance effectiveness gates. This page is not a current release declaration.
+v1.0.0 is the Commercial Stable Release of HeiTang Governance Skills. It provides a project-level AI coding governance package for Codex and Claude Code with Full Guard Profile, Six-Skill Runtime Gates, LongRun Runtime Controller, QA-grade Evidence & Test Gate, Pitfall Memory Pack, and bilingual documentation. The release material remains explicit: this is not an official plugin, not a marketplace package, not a cloud service, and it does not bypass quota limits.

@@ -1,0 +1,10 @@
+{
+  "checkpoint_required": true,
+  "resume_from_checkpoint": true,
+  "interruption_states": [
+    "rate_limited",
+    "quota_exhausted",
+    "request_overloaded",
+    "transient_connection_error"
+  ]
+}

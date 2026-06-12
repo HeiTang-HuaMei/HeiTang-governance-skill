@@ -800,18 +800,25 @@ def check_version_consistency(target: Path, output: Path | None = None) -> dict:
     if package_version and init_version and package_version != init_version:
         errors.append("pyproject and package __version__ mismatch")
     if skill_pack:
-        if skill_pack.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha", "cli_first_multi_adapter_governance_pack_alpha", "six_skill_preventive_core_alpha", "project_level_governance_hardening_candidate"}:
-            errors.append("SKILL_PACK stage is invalid for v0.5/v0.6/v0.7")
-        for key in ["stable", "release_ready", "github_ready", "pypi_ready"]:
-            if skill_pack.get(key) is not False:
-                errors.append(f"SKILL_PACK {key} must be false")
+        if skill_pack.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha", "cli_first_multi_adapter_governance_pack_alpha", "six_skill_preventive_core_alpha", "project_level_governance_hardening_candidate", "commercial_stable_release"}:
+            errors.append("SKILL_PACK stage is invalid for supported release stages")
+        if skill_pack.get("stage") == "commercial_stable_release":
+            for key in ["stable", "release_ready", "github_ready"]:
+                if skill_pack.get(key) is not True:
+                    errors.append(f"SKILL_PACK {key} must be true for commercial stable release")
+            if skill_pack.get("pypi_ready") is not False:
+                errors.append("SKILL_PACK pypi_ready must remain false")
+        else:
+            for key in ["stable", "release_ready", "github_ready", "pypi_ready"]:
+                if skill_pack.get(key) is not False:
+                    errors.append(f"SKILL_PACK {key} must be false")
         if skill_pack.get("project_01_touch_policy") != "forbidden":
             errors.append("Project_01 touch policy must be forbidden")
 
     if manifest:
         if manifest.get("package_version") and package_version and manifest["package_version"] != package_version:
             errors.append("release artifact manifest package version mismatch")
-        if manifest.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha", "cli_first_multi_adapter_governance_pack_alpha", "six_skill_preventive_core_alpha", "project_level_governance_hardening_candidate"}:
+        if manifest.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha", "cli_first_multi_adapter_governance_pack_alpha", "six_skill_preventive_core_alpha", "project_level_governance_hardening_candidate", "commercial_stable_release"}:
             errors.append("release artifact manifest stage mismatch")
 
     document_text = "\n".join(path.read_text(encoding="utf-8") for path in required_docs if path.exists()).lower()

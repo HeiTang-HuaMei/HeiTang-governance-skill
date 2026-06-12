@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "files_created": [
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\governance_profile.json",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\enabled_skills.json",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\platform.json",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\longrun_policy.json",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\approval_policy.json",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\runtime_policy.json",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\task_lifecycle_policy.md",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\scope_plan_lock_policy.md",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\implementation_reality_policy.md",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\evidence_test_policy.md",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\integration_boundary_policy.md",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\pitfall_memory_index.md",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\.heitang-governance\\before_complete_policy.md",
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\AGENTS.md"
+  ],
+  "files_updated": [],
+  "managed_blocks_written": [
+    "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\launch_smoke\\codex_project\\AGENTS.md"
+  ],
+  "policies_written": [
+    "governance_profile.json",
+    "enabled_skills.json",
+    "platform.json",
+    "task_lifecycle_policy.md",
+    "longrun_policy.json",
+    "approval_policy.json",
+    "runtime_policy.json",
+    "scope_plan_lock_policy.md",
+    "implementation_reality_policy.md",
+    "evidence_test_policy.md",
+    "integration_boundary_policy.md",
+    "pitfall_memory_index.md",
+    "before_complete_policy.md"
+  ],
+  "warnings": [],
+  "forbidden_actions_confirmed": [
+    "delete_files",
+    "modify_forbidden_path",
+    "network_access",
+    "read_secrets",
+    "upload_data",
+    "git_push",
+    "git_tag",
+    "release",
+    "cross_project_write"
+  ],
+  "project_01_touched": false,
+  "platform": "codex",
+  "profile": "full",
+  "final_status": "applied"
+}

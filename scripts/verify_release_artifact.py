@@ -12,8 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-ARTIFACTS = ROOT / "artifacts" / "release" / "v0.5"
-ZIP_NAME = "HeiTang-Codex-Governance-Skills-v0.5-alpha.zip"
+ARTIFACTS = ROOT / "artifacts" / "final" / "v1.0"
+ZIP_NAME = "HeiTang-Governance-Skills-v1.0.0.zip"
 FORBIDDEN = [".git/", "__pycache__/", ".pytest_cache/", ".egg-info/", ".tmp", "runtime_logs/", "local_cache/", "Project_01"]
 
 
@@ -45,7 +45,7 @@ def verify_zip(zip_path: Path) -> None:
         for name in names:
             if any(token in name for token in FORBIDDEN):
                 raise AssertionError(f"forbidden zip member: {name}")
-        required = ["README.md", "README.zh-CN.md", "CHANGELOG.md", "LICENSE", "pyproject.toml", "src/", "skills/", "rule_packs/", "schemas/", "docs/", "examples/", "tests/", "install/", "dist/skills/"]
+        required = ["README.md", "README.en.md", "START_HERE.md", "START_HERE.en.md", "CHANGELOG.md", "CHANGELOG.en.md", "LICENSE", "pyproject.toml", "src/", "skills/", "rule_packs/", "schemas/", "docs/", "pitfalls/", "examples/", "tests/", "install/", "dist/skills/codex/", "dist/skills/claude-code/", "SKILL_PACK.json", "SKILL_PACK.md"]
         for item in required:
             if item.endswith("/"):
                 if not any(name.startswith(item) for name in names):
@@ -93,8 +93,8 @@ def verify_install(wheel: Path) -> None:
 def main() -> int:
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     zip_path = DIST / ZIP_NAME
-    wheels = sorted(DIST.glob("heitang_codex_governance_skills-*.whl"))
-    sdists = sorted(DIST.glob("heitang_codex_governance_skills-*.tar.gz"))
+    wheels = sorted(DIST.glob("heitang_governance_skills-*.whl"))
+    sdists = sorted(DIST.glob("heitang_governance_skills-*.tar.gz"))
     if not zip_path.exists() or not wheels or not sdists:
         raise AssertionError("release artifacts missing")
     verify_checksums()

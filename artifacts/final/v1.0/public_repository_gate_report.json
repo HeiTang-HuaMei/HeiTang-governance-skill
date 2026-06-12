@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "readme_zh_primary": true,
+  "readme_en_complete": true,
+  "start_here_pair_complete": true,
+  "legal_and_support_files_present": true,
+  "docs_pairs_complete": true,
+  "no_todo_or_placeholder": true,
+  "codex_claude_supported": true,
+  "no_overclaim": true,
+  "longrun_quota_boundary": true,
+  "no_derogatory_terms": true,
+  "no_generic_mainline": true,
+  "first_screen_value": true
+}

@@ -147,8 +147,8 @@ def build_export_manifest(output: Path, manifest_json: Path, manifest_md: Path) 
     manifest = {
         "supported_targets": list(TARGETS),
         "exported_at": int(time.time()),
-        "source_version": "0.5.0a0",
-        "skill_pack_stage": "project_level_governance_hardening_candidate",
+        "source_version": "1.0.0",
+        "skill_pack_stage": "commercial_stable_release",
         "files": files,
         "checksums": {item["path"]: item["sha256"] for item in files},
         "offline_capable": True,
@@ -156,10 +156,10 @@ def build_export_manifest(output: Path, manifest_json: Path, manifest_md: Path) 
         "external_api_required": False,
         "project_01_touch_policy": "forbidden",
         "install_notes": "Copy or reference the adapter rules, then run heitang-governance manually.",
-        "known_limits": ["Project-level hardening candidate", "Not a platform extension", "No external project writes"],
+        "known_limits": ["Not a platform extension", "No external project writes", "Does not bypass quota limits"],
     }
     manifest_json.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    lines = ["# Adapter Rule Export Manifest", "", "Stage: `project_level_governance_hardening_candidate`", "", "## Files"]
+    lines = ["# Adapter Rule Export Manifest", "", "Stage: `commercial_stable_release`", "", "## Files"]
     lines.extend(f"- `{item['path']}` `{item['sha256']}`" for item in files)
     manifest_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return manifest

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "zip_exists": true,
+  "wheel_exists": true,
+  "sdist_exists": true,
+  "sha256sums_exists": true,
+  "manifest_stage_stable": true,
+  "codex_export_exists": true,
+  "claude_export_exists": true,
+  "six_skill_runtime_exists": true,
+  "forbidden_files_absent": true
+}

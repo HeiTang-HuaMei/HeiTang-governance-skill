@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "readme_zh_primary": true,
+  "readme_en_mirror": true,
+  "start_here_pair": true,
+  "docs_pairs": true,
+  "no_placeholders": true,
+  "no_derogatory_terms": true,
+  "no_plugin_overclaim": true,
+  "no_quota_bypass": true,
+  "v1_positioning_consistent": true
+}

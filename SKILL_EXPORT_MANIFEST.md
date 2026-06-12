@@ -1,6 +1,6 @@
 # Adapter Rule Export Manifest
 
-Stage: `project_level_governance_hardening_candidate`
+Stage: `commercial_stable_release`
 
 ## Files
 - `claude-code/heitang-governance-claude-code-skill/CLAUDE.snippet.md` `3d4fe3a7d551f14ae78f1386c0856e0c23d000ba123ab4744c6357b907aafaf7`

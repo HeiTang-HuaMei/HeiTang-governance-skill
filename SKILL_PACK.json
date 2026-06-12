@@ -2,7 +2,7 @@
   "name": "heitang-codex-governance-skills",
   "display_name": "HeiTang Codex Governance Skills",
   "version": "0.5.0-alpha",
-  "stage": "project_level_governance_hardening_candidate",
+  "stage": "commercial_stable_release",
   "description": "Codex and Claude Code six-skill preventive governance core.",
   "entrypoint": "heitang-governance",
   "commands": [
@@ -49,9 +49,9 @@
   "network_required": false,
   "external_api_required": false,
   "project_01_touch_policy": "forbidden",
-  "stable": false,
-  "release_ready": false,
-  "github_ready": false,
+  "stable": true,
+  "release_ready": true,
+  "github_ready": true,
   "pypi_ready": false,
   "supported_platforms": ["Windows", "local Python 3.10+"],
   "known_limits": [

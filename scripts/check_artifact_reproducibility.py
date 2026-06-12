@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-OUTPUT = ROOT / "artifacts" / "release" / "v0.6"
+OUTPUT = ROOT / "artifacts" / "final" / "v1.0"
 FORBIDDEN = [".git/", "__pycache__/", ".pytest_cache/", ".egg-info/", ".tmp", "runtime_logs/", "local_cache/", "Project_01"]
 
 
@@ -22,13 +22,13 @@ def main() -> int:
     before = manifest_files() if (DIST / "RELEASE_ARTIFACT_MANIFEST.json").exists() else []
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_release_artifact.py")], cwd=ROOT, check=True)
     after = manifest_files()
-    zip_path = DIST / "HeiTang-Codex-Governance-Skills-v0.5-alpha.zip"
+    zip_path = DIST / "HeiTang-Governance-Skills-v1.0.0.zip"
     with zipfile.ZipFile(zip_path) as archive:
         bad = [name for name in archive.namelist() if any(token in name for token in FORBIDDEN)]
     expected = {
-        "HeiTang-Codex-Governance-Skills-v0.5-alpha.zip",
-        "heitang_codex_governance_skills-0.5.0a0-py3-none-any.whl",
-        "heitang_codex_governance_skills-0.5.0a0.tar.gz",
+        "HeiTang-Governance-Skills-v1.0.0.zip",
+        "heitang_governance_skills-1.0.0-py3-none-any.whl",
+        "heitang_governance_skills-1.0.0.tar.gz",
     }
     missing = sorted(expected - set(after))
     warnings = []

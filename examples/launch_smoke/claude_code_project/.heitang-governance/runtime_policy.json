@@ -1,0 +1,5 @@
+{
+  "run_skill_enabled": true,
+  "full_guard_aggregates_six_skills": true,
+  "before_complete_requires_all_runtime_gates": true
+}

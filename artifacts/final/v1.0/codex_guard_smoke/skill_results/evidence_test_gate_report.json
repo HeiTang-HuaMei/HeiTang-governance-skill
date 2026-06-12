@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "skill": "evidence_test_gate_guard",
+  "test_levels": [
+    "unit",
+    "integration",
+    "cli_smoke",
+    "negative",
+    "boundary",
+    "regression",
+    "contract_schema",
+    "artifact_manifest_checksum",
+    "docs_truth_surface"
+  ],
+  "errors": [],
+  "warnings": []
+}

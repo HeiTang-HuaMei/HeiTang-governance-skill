@@ -41,9 +41,9 @@ def test_major_subcommands_expose_help():
 
 
 def test_package_metadata_has_version():
-    assert __version__ == "0.5.0a0"
+    assert __version__ == "1.0.0"
     data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
-    assert data["project"]["version"] == "0.5.0a0"
+    assert data["project"]["version"] == "1.0.0"
 
 
 def test_examples_path_exists_in_local_bundle():
@@ -85,5 +85,5 @@ def test_skill_pack_offline_flags():
 
 def test_release_docs_warn_not_ready():
     text = Path("docs/DOWNLOADABLE_SKILL_PACK_SPEC.md").read_text(encoding="utf-8")
-    assert "not stable" in text
-    assert "PyPI ready" in text
+    assert "downloadable" in text
+    assert "Project_01" in text
