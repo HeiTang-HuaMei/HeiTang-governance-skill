@@ -5,6 +5,7 @@ import shlex
 import shutil
 import subprocess
 import time
+import tomllib
 from pathlib import Path
 
 
@@ -753,4 +754,93 @@ def check_release_scope(target: Path, output: Path | None = None) -> dict:
         lines.extend(["", "## Warnings"])
         lines.extend(f"- {item}" for item in warnings)
         write_text(output / "release_scope_report.md", "\n".join(lines) + "\n")
+    return result
+
+
+def check_version_consistency(target: Path, output: Path | None = None) -> dict:
+    target = Path(target)
+    output = Path(output) if output else None
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    pyproject_path = target / "pyproject.toml"
+    init_path = target / "src" / "heitang_governance" / "__init__.py"
+    skill_pack_path = target / "SKILL_PACK.json"
+    manifest_path = target / "dist" / "RELEASE_ARTIFACT_MANIFEST.json"
+    required_docs = [
+        target / "CHANGELOG.md",
+        target / "README.md",
+        target / "README.zh-CN.md",
+        target / "docs" / "VERSION_PLAN.md",
+    ]
+
+    required = [pyproject_path, init_path, skill_pack_path, *required_docs]
+    missing = [str(path.relative_to(target)) for path in required if not path.exists()]
+    if missing:
+        errors.extend(f"missing version surface: {name}" for name in missing)
+
+    package_version = None
+    init_version = None
+    skill_pack: dict = {}
+    manifest: dict = {}
+    if pyproject_path.exists():
+        package_version = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))["project"]["version"]
+    if init_path.exists():
+        for line in init_path.read_text(encoding="utf-8").splitlines():
+            if line.startswith("__version__"):
+                init_version = line.split("=", 1)[1].strip().strip("\"'")
+                break
+    if skill_pack_path.exists():
+        skill_pack = read_json(skill_pack_path)
+    if manifest_path.exists():
+        manifest = read_json(manifest_path)
+    else:
+        warnings.append("release artifact manifest is not built yet")
+
+    if package_version and init_version and package_version != init_version:
+        errors.append("pyproject and package __version__ mismatch")
+    if skill_pack:
+        if skill_pack.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha"}:
+            errors.append("SKILL_PACK stage is invalid for v0.5/v0.6")
+        for key in ["stable", "release_ready", "github_ready", "pypi_ready"]:
+            if skill_pack.get(key) is not False:
+                errors.append(f"SKILL_PACK {key} must be false")
+        if skill_pack.get("project_01_touch_policy") != "forbidden":
+            errors.append("Project_01 touch policy must be forbidden")
+
+    if manifest:
+        if manifest.get("package_version") and package_version and manifest["package_version"] != package_version:
+            errors.append("release artifact manifest package version mismatch")
+        if manifest.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha"}:
+            errors.append("release artifact manifest stage mismatch")
+
+    document_text = "\n".join(path.read_text(encoding="utf-8") for path in required_docs if path.exists()).lower()
+    if _has_positive_release_claim(document_text) or "project_01 audited" in document_text or "project_01 fixed" in document_text:
+        errors.append("documentation contains an invalid release or Project_01 claim")
+    if "v0.5" not in document_text or "v0.6" not in document_text:
+        warnings.append("documented v0.5/v0.6 boundary is incomplete")
+
+    if any("invalid release" in item for item in errors):
+        status = "invalid_claim"
+    elif errors:
+        status = "needs_fix"
+    elif warnings:
+        status = "accepted_with_warnings"
+    else:
+        status = "passed"
+    result = {
+        "status": status,
+        "package_version": package_version,
+        "skill_pack_stage": skill_pack.get("stage"),
+        "release_status": "not_released",
+        "errors": errors,
+        "warnings": warnings,
+    }
+    if output:
+        write_json(output / "version_consistency_report.json", result)
+        lines = ["# Version Consistency Report", "", f"Status: `{status}`", "", "## Errors"]
+        lines.extend(f"- {item}" for item in errors)
+        lines.extend(["", "## Warnings"])
+        lines.extend(f"- {item}" for item in warnings)
+        write_text(output / "version_consistency_report.md", "\n".join(lines) + "\n")
     return result

@@ -72,6 +72,7 @@ def verify_install(wheel: Path) -> None:
         [str(cli), "check-release-scope", "--help"],
         [str(cli), "check-workspace-memory-lock", "--help"],
         [str(cli), "check-core-ui-contract", "--help"],
+        [str(cli), "check-version-consistency", "--help"],
         [str(cli), "classify-env-dependency", "--target", str(ROOT / "examples" / "dogfood_project_01_style_env_blocked")],
     ]:
         run(args, ROOT)

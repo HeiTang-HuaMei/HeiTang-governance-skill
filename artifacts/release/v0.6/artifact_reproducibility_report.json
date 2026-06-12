@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "manifest_before": [
+    "HeiTang-Codex-Governance-Skills-v0.5-alpha.zip",
+    "heitang_codex_governance_skills-0.5.0a0-py3-none-any.whl",
+    "heitang_codex_governance_skills-0.5.0a0.tar.gz"
+  ],
+  "manifest_after": [
+    "HeiTang-Codex-Governance-Skills-v0.5-alpha.zip",
+    "heitang_codex_governance_skills-0.5.0a0-py3-none-any.whl",
+    "heitang_codex_governance_skills-0.5.0a0.tar.gz"
+  ],
+  "errors": [],
+  "warnings": []
+}

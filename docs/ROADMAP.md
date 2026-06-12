@@ -33,6 +33,13 @@
 - Local wheel, sdist, and zip artifacts.
 - Offline install and smoke verification.
 
+## v0.6
+
+- Local release-candidate hardening alpha.
+- Detached zip installation verification.
+- Version consistency and artifact reproducibility gates.
+- Offline installation recovery guidance.
+
 ## Later
 
 - Richer schemas.

@@ -4,9 +4,9 @@ Reusable governance skills distilled from Codex project-operation failure modes:
 
 This is not a business runtime project. It does not depend on HeiTang KB Forge and does not modify Project_01.
 
-Status: v0.5 downloadable executable skill alpha.
+Status: v0.6 local release-candidate hardening alpha.
 
-This is local installable alpha and offline smoke verified alpha. It is not stable, release ready, production ready, GitHub ready, or PyPI ready.
+This is detached zip install verified and offline executable package verified. It is not a formal release, stable, release ready, production ready, GitHub ready, or PyPI ready.
 This repository does not scan, write to, fix, or audit Project_01.
 
 ## v0.2 Scope
@@ -43,6 +43,8 @@ heitang-governance check-release-scope --target examples/dogfood_project_01_styl
 ```powershell
 python scripts\build_release_artifact.py
 python scripts\verify_release_artifact.py
+python scripts\verify_detached_zip_install.py
+python scripts\check_artifact_reproducibility.py
 .\install\install_local_venv.ps1
 .\install\smoke_windows.ps1
 ```

@@ -33,6 +33,7 @@ def test_major_subcommands_expose_help():
         "check-release-scope",
         "check-workspace-memory-lock",
         "check-core-ui-contract",
+        "check-version-consistency",
     ]:
         result = run_cli(command, "--help")
         assert result.returncode == 0, command

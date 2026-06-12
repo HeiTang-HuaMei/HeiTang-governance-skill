@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "zip": "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\dist\\HeiTang-Codex-Governance-Skills-v0.5-alpha.zip",
+  "detached_source_independent": true,
+  "offline_install": "passed",
+  "cli_smoke": "passed",
+  "sanitized_example": "passed",
+  "project_01_touched": false
+}

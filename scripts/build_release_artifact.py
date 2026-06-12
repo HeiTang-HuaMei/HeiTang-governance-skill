@@ -85,14 +85,19 @@ def write_manifest(rows: list[dict]) -> None:
     manifest = {
         "name": "HeiTang-Codex-Governance-Skills",
         "version": "0.5-alpha",
-        "stage": "downloadable_executable_alpha",
+        "package_version": "0.5.0a0",
+        "stage": "local_rc_hardening_alpha",
         "artifacts": rows,
         "offline_capable": True,
         "network_required": False,
+        "stable": False,
+        "release_ready": False,
+        "github_ready": False,
+        "pypi_ready": False,
         "project_01_touch_policy": "forbidden",
     }
     (DIST / "RELEASE_ARTIFACT_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    lines = ["# Release Artifact Manifest", "", "Stage: `downloadable_executable_alpha`", "", "## Artifacts"]
+    lines = ["# Release Artifact Manifest", "", "Stage: `local_rc_hardening_alpha`", "", "## Artifacts"]
     lines.extend(f"- `{row['file']}` `{row['sha256']}`" for row in rows)
     (DIST / "RELEASE_ARTIFACT_MANIFEST.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

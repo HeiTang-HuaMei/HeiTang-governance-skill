@@ -22,3 +22,7 @@ The v0.4 examples add Project_01-style but sanitized fixtures for release scope,
 ## v0.5 Offline Smoke
 
 The release verifier installs the local wheel into a temporary venv and runs CLI help plus a sanitized env dependency example. No Project_01 access is used.
+
+## v0.6 Detached Smoke
+
+The detached verifier extracts the zip into a fresh temporary directory, installs from the wheel inside that detached bundle, and runs the sanitized example without relying on the source repository path.

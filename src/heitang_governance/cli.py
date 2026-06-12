@@ -11,6 +11,7 @@ from .core import (
     check_core_ui_contract,
     check_release_scope,
     check_truth_surface,
+    check_version_consistency,
     check_workspace_memory_lock,
     classify_env_dependency,
     init_longrun,
@@ -111,6 +112,10 @@ def main(argv: list[str] | None = None) -> int:
     release.add_argument("--target", required=True)
     release.add_argument("--output")
 
+    version = sub.add_parser("check-version-consistency")
+    version.add_argument("--target", required=True)
+    version.add_argument("--output")
+
     args = parser.parse_args(argv)
     if args.action == "audit-completion":
         return emit(audit_completion(Path(args.target), Path(args.output) if args.output else None))
@@ -145,6 +150,8 @@ def main(argv: list[str] | None = None) -> int:
         return emit(classify_env_dependency(Path(args.target), Path(args.output) if args.output else None))
     if args.action == "check-release-scope":
         return emit(check_release_scope(Path(args.target), Path(args.output) if args.output else None))
+    if args.action == "check-version-consistency":
+        return emit(check_version_consistency(Path(args.target), Path(args.output) if args.output else None))
     return 2
 
 

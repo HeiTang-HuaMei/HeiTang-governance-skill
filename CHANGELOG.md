@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 - Local Release-Candidate Hardening Alpha
+
+- Added detached zip installation verification.
+- Added version consistency gate.
+- Added artifact reproducibility checks.
+- Added Windows and offline installation recovery documentation.
+- Added machine-readable local RC checklist.
+
 ## 0.5.0-alpha - Downloadable Executable Skill Alpha
 
 - Added local release artifact builder and verifier.

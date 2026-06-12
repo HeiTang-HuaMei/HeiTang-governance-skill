@@ -2,7 +2,7 @@
 
 Version: `0.5.0-alpha`
 
-Stage: `downloadable_executable_alpha`
+Stage: `local_rc_hardening_alpha`
 
 Entrypoint: `heitang-governance`
 
@@ -26,4 +26,6 @@ Included rule packs:
 - `workspace_memory_lock`
 - `workspace_migration_guard`
 
-Known limits: v0.5 is downloadable executable skill alpha, not stable, production ready, release ready, GitHub ready, or PyPI ready.
+Release flags: stable `false`, release ready `false`, GitHub ready `false`, PyPI ready `false`.
+
+Known limits: v0.6 is local release-candidate hardening alpha, not a formal release.

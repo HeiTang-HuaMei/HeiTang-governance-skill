@@ -2,7 +2,7 @@
   "name": "heitang-codex-governance-skills",
   "display_name": "HeiTang Codex Governance Skills",
   "version": "0.5.0-alpha",
-  "stage": "downloadable_executable_alpha",
+  "stage": "local_rc_hardening_alpha",
   "description": "Offline-installable Codex governance skill pack with auditable CLI workflows.",
   "entrypoint": "heitang-governance",
   "commands": [
@@ -44,6 +44,10 @@
   "network_required": false,
   "external_api_required": false,
   "project_01_touch_policy": "forbidden",
+  "stable": false,
+  "release_ready": false,
+  "github_ready": false,
+  "pypi_ready": false,
   "supported_platforms": ["Windows", "local Python 3.10+"],
   "known_limits": [
     "Alpha package for local offline smoke validation.",

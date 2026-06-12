@@ -23,3 +23,9 @@ This version adds environment dependency classification, release scope guard run
 Status: downloadable executable skill alpha.
 
 This version produces local wheel, source tarball, zip bundle, checksums, install scripts, and offline smoke verification. It does not publish, push, tag, upload to GitHub, access PyPI, or touch Project_01.
+
+## v0.6
+
+Status: local release-candidate hardening alpha.
+
+This version verifies detached zip installation, version consistency, artifact reproducibility, and offline recovery. It is not a formal release, stable, production ready, GitHub ready, or PyPI ready.
