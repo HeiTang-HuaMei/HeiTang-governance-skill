@@ -14,4 +14,6 @@ heitang-governance validate-report --report report.json --schema schema.json
 heitang-governance build-audit-ledger --reports examples/dogfood_project_01_readonly_audit/expected --output .tmp/ledger
 heitang-governance check-workspace-memory-lock --target . --output .tmp/memory
 heitang-governance check-core-ui-contract --target examples/dogfood_project_01_readonly_audit/core_ui_contract --output .tmp/core-ui
+heitang-governance classify-env-dependency --target examples/dogfood_project_01_style_env_blocked --output .tmp/env
+heitang-governance check-release-scope --target examples/dogfood_project_01_style_release_scope --output .tmp/release
 ```

@@ -1,0 +1,5 @@
+{
+  "changes": [
+    {"path": "src/governance.py", "type": "hardening", "declared_as": "hardening"}
+  ]
+}

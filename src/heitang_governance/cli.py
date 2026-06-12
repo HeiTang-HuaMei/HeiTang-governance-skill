@@ -9,8 +9,10 @@ from .core import (
     audit_completion,
     build_audit_ledger,
     check_core_ui_contract,
+    check_release_scope,
     check_truth_surface,
     check_workspace_memory_lock,
+    classify_env_dependency,
     init_longrun,
     judge_external_integration,
     plan_stability_gate,
@@ -101,6 +103,14 @@ def main(argv: list[str] | None = None) -> int:
     core_ui.add_argument("--target", required=True)
     core_ui.add_argument("--output")
 
+    env = sub.add_parser("classify-env-dependency")
+    env.add_argument("--target", required=True)
+    env.add_argument("--output")
+
+    release = sub.add_parser("check-release-scope")
+    release.add_argument("--target", required=True)
+    release.add_argument("--output")
+
     args = parser.parse_args(argv)
     if args.action == "audit-completion":
         return emit(audit_completion(Path(args.target), Path(args.output) if args.output else None))
@@ -131,6 +141,10 @@ def main(argv: list[str] | None = None) -> int:
         return emit(check_workspace_memory_lock(Path(args.target), Path(args.output) if args.output else None))
     if args.action == "check-core-ui-contract":
         return emit(check_core_ui_contract(Path(args.target), Path(args.output) if args.output else None))
+    if args.action == "classify-env-dependency":
+        return emit(classify_env_dependency(Path(args.target), Path(args.output) if args.output else None))
+    if args.action == "check-release-scope":
+        return emit(check_release_scope(Path(args.target), Path(args.output) if args.output else None))
     return 2
 
 

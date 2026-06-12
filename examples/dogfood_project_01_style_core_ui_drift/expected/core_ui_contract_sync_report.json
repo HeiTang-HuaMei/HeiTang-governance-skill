@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "missing": [],
+  "errors": ["UI fixture references stale core evidence id"]
+}

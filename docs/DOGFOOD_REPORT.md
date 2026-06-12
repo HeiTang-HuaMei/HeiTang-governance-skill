@@ -14,3 +14,7 @@ These fixtures are sanitized and do not copy Project_01 business code.
 ## v0.3 Readonly Audit
 
 `examples/dogfood_project_01_readonly_audit/` models completion truth, evidence gate result, external integration decision, long-run checkpoint, UI/Core sync, and truth surface reports using sanitized fixtures.
+
+## v0.4 Sanitized Expansion
+
+The v0.4 examples add Project_01-style but sanitized fixtures for release scope, environment blockers, Core/UI drift, and invalid completion claims. They do not read, scan, write to, or fix Project_01.

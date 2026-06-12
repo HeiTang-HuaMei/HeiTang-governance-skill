@@ -20,6 +20,13 @@
 - Cross-skill audit ledger.
 - Runtime checks for workspace memory and core/UI contract sync.
 
+## v0.4
+
+- Operational-hardening alpha.
+- Runtime env dependency classifier.
+- Runtime release scope guard.
+- Audit ledger severity, owner, next action, and due stage.
+
 ## Later
 
 - Richer schemas.

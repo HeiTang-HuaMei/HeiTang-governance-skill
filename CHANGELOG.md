@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 - Operational-hardening Alpha
+
+- Added Env Dependency Classifier runtime.
+- Added Release Scope Guard runtime.
+- Added actionable audit ledger issue severity, owner, next action, and due stage.
+- Added sanitized Project_01-style dogfood fixtures without reading or modifying Project_01.
+
 ## 0.3.0 - Auditable-loop Alpha
 
 - Added strict lightweight report validation.

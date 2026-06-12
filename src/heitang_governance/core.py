@@ -46,6 +46,8 @@ LEDGER_VERDICTS = {
     "invalid_claim",
 }
 
+SEVERITIES = {"P0_blocker", "P1_required", "P2_should_fix", "P3_backlog", "info"}
+
 
 def read_json(path: Path) -> dict:
     path = Path(path)
@@ -452,8 +454,8 @@ def build_audit_ledger(reports_dir: Path, output: Path) -> dict:
     output = Path(output)
     report_paths = sorted(reports_dir.rglob("*.json"))
     reports = []
-    blocking: list[str] = []
-    warnings: list[str] = []
+    blocking: list[dict] = []
+    warnings: list[dict] = []
     env_only = False
 
     for path in report_paths:
@@ -462,20 +464,24 @@ def build_audit_ledger(reports_dir: Path, output: Path) -> dict:
         data = read_json(path)
         status = data.get("status")
         reports.append({"path": str(path), "status": status})
+        issue = _issue_from_report(path, data)
         if status == "invalid_claim":
-            blocking.append(f"{path}: invalid_claim")
+            blocking.append(issue)
         elif status in {"failed", "stop_integration", "tool_unavailable"}:
-            blocking.append(f"{path}: {status}")
+            blocking.append(issue)
         elif status == "env_blocked":
             env_only = True
-            warnings.append(f"{path}: env_blocked")
+            warnings.append(issue)
         elif status in {"needs_strengthening", "reference_only", "deferred", "baseline_reused", "not_impacted"}:
-            warnings.append(f"{path}: {status}")
+            warnings.append(issue)
 
     statuses = {item["status"] for item in reports}
+    all_issues = blocking + warnings
     if "invalid_claim" in statuses:
         verdict = "invalid_claim"
-    elif blocking:
+    elif any(issue["severity"] == "P0_blocker" for issue in all_issues):
+        verdict = "needs_fix"
+    elif any(issue["severity"] == "P1_required" for issue in all_issues):
         verdict = "needs_fix"
     elif statuses and statuses <= {"env_blocked"}:
         verdict = "blocked_by_environment"
@@ -504,6 +510,49 @@ def build_audit_ledger(reports_dir: Path, output: Path) -> dict:
     lines.extend(f"- {item['path']}: {item['status']}" for item in reports)
     write_text(output / "audit_ledger.md", "\n".join(lines) + "\n")
     return {"status": "passed" if verdict in {"accepted", "accepted_with_warnings"} else verdict, **ledger}
+
+
+def _issue_from_report(path: Path, data: dict) -> dict:
+    status = data.get("status", "unknown")
+    severity_map = {
+        "invalid_claim": "P0_blocker",
+        "failed": "P1_required",
+        "stop_integration": "P1_required",
+        "tool_unavailable": "P1_required",
+        "env_blocked": "P2_should_fix",
+        "dependency_missing": "P1_required",
+        "optional_backend_blocked": "P3_backlog",
+        "needs_strengthening": "P2_should_fix",
+        "reference_only": "P3_backlog",
+        "deferred": "P3_backlog",
+        "baseline_reused": "info",
+        "not_impacted": "info",
+    }
+    blocking = status in {"invalid_claim", "failed", "stop_integration", "tool_unavailable", "dependency_missing"}
+    next_action = {
+        "invalid_claim": "Correct the claim or add missing evidence before continuing.",
+        "failed": "Inspect the failing gate and fix the code or test.",
+        "stop_integration": "Stop integration work until boundary risk is resolved.",
+        "tool_unavailable": "Install or document the missing tool before rerun.",
+        "env_blocked": "Resolve environment access or mark the gate explicitly deferred.",
+        "dependency_missing": "Install or document the required dependency.",
+        "optional_backend_blocked": "Keep optional backend disabled or add optional evidence.",
+        "needs_strengthening": "Add missing entrypoint, test, or runtime evidence.",
+        "reference_only": "Keep as reference or add runtime integration evidence.",
+        "deferred": "Record due stage and revisit before release scope closes.",
+        "baseline_reused": "Keep baseline id linked to the gate summary.",
+        "not_impacted": "No action unless impact map changes.",
+    }.get(status, "Review the source report.")
+    return {
+        "severity": severity_map.get(status, "info"),
+        "owner": data.get("owner", "codex"),
+        "next_action": data.get("next_action", next_action),
+        "blocking": blocking,
+        "due_stage": data.get("due_stage", "before_completion" if blocking else "before_release"),
+        "source_report": path.name,
+        "evidence_path": str(path),
+        "status": status,
+    }
 
 
 def _skills_from_reports(reports: list[dict]) -> list[str]:
@@ -613,4 +662,95 @@ def check_core_ui_contract(target: Path, output: Path | None = None) -> dict:
         lines = ["# Core UI Contract Sync Report", "", f"Status: `{result['status']}`", "", "## Errors"]
         lines.extend(f"- {item}" for item in result["errors"])
         write_text(output / "core_ui_contract_sync_report.md", "\n".join(lines) + "\n")
+    return result
+
+
+def classify_env_dependency(target: Path, output: Path | None = None) -> dict:
+    target = Path(target)
+    output = Path(output) if output else None
+    command = read_json(target / "command_result.json") if (target / "command_result.json").exists() else {}
+    environment = read_json(target / "environment_manifest.json") if (target / "environment_manifest.json").exists() else {}
+    dependencies = read_json(target / "dependency_manifest.json") if (target / "dependency_manifest.json").exists() else {}
+    tooling = read_json(target / "tooling_report.json") if (target / "tooling_report.json").exists() else {}
+    reasons: list[str] = []
+
+    claimed = command.get("claimed_status")
+    exitcode = command.get("exitcode", 0)
+    if claimed == "passed" and command.get("deferred"):
+        status = "deferred"
+        reasons.append("Deferred command cannot be claimed as passed.")
+    elif not tooling.get("tool_exists", True):
+        status = "tool_unavailable"
+        reasons.append("Command tool is unavailable.")
+    elif dependencies.get("required_missing"):
+        status = "dependency_missing"
+        reasons.append("Required dependency is missing.")
+    elif dependencies.get("optional_missing"):
+        status = "optional_backend_blocked"
+        reasons.append("Optional backend dependency is missing.")
+    elif environment.get("permission_blocked") or environment.get("network_blocked") or environment.get("download_blocked"):
+        status = "env_blocked"
+        reasons.append("Environment permissions, network, or download access blocked validation.")
+    elif command.get("deferred"):
+        status = "deferred"
+        reasons.append("Command was explicitly deferred.")
+    elif exitcode != 0:
+        status = "code_failed"
+        reasons.append("Command failed without environment blocker evidence.")
+    else:
+        status = "passed"
+        reasons.append("Command completed without dependency or environment blockers.")
+
+    result = {"status": status, "reasons": reasons, "exitcode": exitcode}
+    if output:
+        write_json(output / "env_dependency_report.json", result)
+        lines = ["# Env Dependency Report", "", f"Status: `{status}`", "", "## Reasons"]
+        lines.extend(f"- {reason}" for reason in reasons)
+        write_text(output / "env_dependency_report.md", "\n".join(lines) + "\n")
+    return result
+
+
+def check_release_scope(target: Path, output: Path | None = None) -> dict:
+    target = Path(target)
+    output = Path(output) if output else None
+    version = read_json(target / "version_plan.json") if (target / "version_plan.json").exists() else {}
+    lock = read_json(target / "release_scope_lock.json") if (target / "release_scope_lock.json").exists() else {}
+    change = read_json(target / "change_manifest.json") if (target / "change_manifest.json").exists() else {}
+    roadmap = read_json(target / "roadmap_state.json") if (target / "roadmap_state.json").exists() else {}
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    stage = version.get("stage", "alpha")
+    changes = change.get("changes", [])
+    if lock.get("scope_id") and version.get("scope_id") and lock["scope_id"] != version["scope_id"]:
+        errors.append("scope lock does not match version plan")
+    if stage in {"candidate", "release"} and any(item.get("type") == "new_feature" for item in changes):
+        errors.append("new runtime feature added during release scope")
+    if any(item.get("type") == "hardening" and item.get("declared_as") == "new_feature" for item in changes):
+        warnings.append("hardening change declared as new feature")
+    if stage == "stable" and roadmap.get("state") == "candidate":
+        errors.append("stable/candidate wording mismatch")
+    if version.get("release_ready") and not version.get("gate_evidence"):
+        errors.append("release ready claim lacks gate evidence")
+    if version.get("release_ready") and roadmap.get("open_blockers"):
+        errors.append("open blockers remain before tag/release")
+
+    if any("new runtime feature" in item for item in errors):
+        status = "invalid_scope"
+    elif any("release ready claim" in item for item in errors):
+        status = "invalid_claim"
+    elif errors:
+        status = "needs_fix"
+    elif warnings:
+        status = "accepted_with_warnings"
+    else:
+        status = "passed"
+    result = {"status": status, "errors": errors, "warnings": warnings}
+    if output:
+        write_json(output / "release_scope_report.json", result)
+        lines = ["# Release Scope Report", "", f"Status: `{status}`", "", "## Errors"]
+        lines.extend(f"- {item}" for item in errors)
+        lines.extend(["", "## Warnings"])
+        lines.extend(f"- {item}" for item in warnings)
+        write_text(output / "release_scope_report.md", "\n".join(lines) + "\n")
     return result

@@ -11,3 +11,9 @@ This version strengthens the Phase 1 skeleton into runnable governance skills. I
 Status: auditable-loop alpha.
 
 This version connects schema validation, cross-skill audit ledger, workspace memory lock, and core/UI contract sync into one auditable loop. It is not stable, release ready, production ready, or GitHub ready.
+
+## v0.4
+
+Status: operational-hardening alpha.
+
+This version adds environment dependency classification, release scope guard runtime, and actionable audit ledger issues with severity and next actions. It does not touch Project_01 and is not stable, release ready, production ready, or GitHub ready.

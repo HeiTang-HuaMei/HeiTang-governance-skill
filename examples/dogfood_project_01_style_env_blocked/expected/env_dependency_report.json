@@ -1,0 +1,5 @@
+{
+  "status": "env_blocked",
+  "reasons": ["Environment permissions, network, or download access blocked validation."],
+  "exitcode": 1
+}

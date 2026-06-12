@@ -1,0 +1,6 @@
+{
+  "stage": "candidate",
+  "scope_id": "v0.4-hardening",
+  "release_ready": false,
+  "gate_evidence": true
+}

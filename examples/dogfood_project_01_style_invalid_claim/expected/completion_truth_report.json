@@ -1,0 +1,14 @@
+{
+  "status": "invalid_claim",
+  "layers": {
+    "L1_docs": true,
+    "L2_data": true,
+    "L3_implementation": true,
+    "L4_entrypoint": true,
+    "L5_tests": true,
+    "L6_evidence": false,
+    "L7_governance": true
+  },
+  "reasons": ["Claim says passed but runtime evidence is missing."],
+  "target": "examples/dogfood_project_01_style_invalid_claim"
+}

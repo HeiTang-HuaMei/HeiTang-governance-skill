@@ -1,1 +1,1 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["status","dependencies"],"properties":{"status":{"enum":["passed","env_blocked","tool_unavailable"]},"dependencies":{"type":"array"}}}
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["status","reasons","exitcode"],"properties":{"status":{"enum":["code_failed","env_blocked","tool_unavailable","dependency_missing","optional_backend_blocked","deferred","passed"]},"reasons":{"type":"array"},"exitcode":{"type":"integer"}}}
