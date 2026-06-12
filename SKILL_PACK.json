@@ -2,7 +2,7 @@
   "name": "heitang-codex-governance-skills",
   "display_name": "HeiTang Codex Governance Skills",
   "version": "0.5.0-alpha",
-  "stage": "six_skill_preventive_core_alpha",
+  "stage": "project_level_governance_hardening_candidate",
   "description": "Codex and Claude Code six-skill preventive governance core.",
   "entrypoint": "heitang-governance",
   "commands": [

@@ -5,7 +5,14 @@ import json
 from pathlib import Path
 from .exporter import export_skill
 from .guards.guard_profile import get_profile
+from .guards.runtime_gates import full_guard_profile, plan_tests, run_skill
 from .guards.task_lifecycle import before_complete, checkpoint_task, prepare_task
+from .longrun import approve as longrun_approve
+from .longrun import config as longrun_config
+from .longrun import resume as resume_longrun
+from .longrun import start as start_longrun
+from .longrun import status as longrun_status
+from .project_setup import init_project, verify_project_governance
 
 from .core import (
     append_heartbeat,
@@ -139,6 +146,84 @@ def main(argv: list[str] | None = None) -> int:
     guard_profile.add_argument("--profile", default="full")
     guard_profile.add_argument("--task-file", required=True)
     guard_profile.add_argument("--output", required=True)
+    guard_profile.add_argument("--target")
+
+    run_skill_parser = sub.add_parser("run-skill")
+    run_skill_parser.add_argument("--skill", choices=["longrun-guard", "scope-plan-lock", "implementation-reality", "evidence-test-gate", "integration-boundary", "pitfall-memory"], required=True)
+    run_skill_parser.add_argument("--target", required=True)
+    run_skill_parser.add_argument("--task-state", required=True)
+    run_skill_parser.add_argument("--output", required=True)
+
+    lock_scope = sub.add_parser("lock-scope")
+    lock_scope.add_argument("--task-file", required=True)
+    lock_scope.add_argument("--output", required=True)
+
+    check_scope = sub.add_parser("check-scope")
+    check_scope.add_argument("--task-state", required=True)
+    check_scope.add_argument("--output", required=True)
+
+    verify_impl = sub.add_parser("verify-implementation")
+    verify_impl.add_argument("--target", required=True)
+    verify_impl.add_argument("--claim-file", required=True)
+    verify_impl.add_argument("--output", required=True)
+
+    plan_tests_parser = sub.add_parser("plan-tests")
+    plan_tests_parser.add_argument("--target", required=True)
+    plan_tests_parser.add_argument("--change-manifest", required=True)
+    plan_tests_parser.add_argument("--output", required=True)
+
+    verify_test = sub.add_parser("verify-test-report")
+    verify_test.add_argument("--report", required=True)
+
+    classify_integration = sub.add_parser("classify-integration")
+    classify_integration.add_argument("--target", required=True)
+    classify_integration.add_argument("--evidence", required=True)
+    classify_integration.add_argument("--output", required=True)
+
+    verify_integration = sub.add_parser("verify-integration-claim")
+    verify_integration.add_argument("--claim-file", required=True)
+    verify_integration.add_argument("--evidence", required=True)
+    verify_integration.add_argument("--output", required=True)
+
+    list_pitfalls = sub.add_parser("list-pitfalls")
+
+    explain_pitfall = sub.add_parser("explain-pitfall")
+    explain_pitfall.add_argument("--id", required=True)
+
+    check_pitfalls = sub.add_parser("check-pitfalls")
+    check_pitfalls.add_argument("--task-file", required=True)
+    check_pitfalls.add_argument("--task-state", required=True)
+    check_pitfalls.add_argument("--output", required=True)
+
+    start_lr = sub.add_parser("start-longrun")
+    start_lr.add_argument("--target", required=True)
+    start_lr.add_argument("--platform", choices=["codex", "claude-code"], required=True)
+    start_lr.add_argument("--task-file", required=True)
+    start_lr.add_argument("--profile", default="full")
+
+    resume_lr = sub.add_parser("resume-longrun")
+    resume_lr.add_argument("--session", required=True)
+
+    status_lr = sub.add_parser("longrun-status")
+    status_lr.add_argument("--session", required=True)
+
+    approve_lr = sub.add_parser("longrun-approve")
+    approve_lr.add_argument("--session", required=True)
+    approve_lr.add_argument("--request", required=True)
+
+    config_lr = sub.add_parser("longrun-config")
+    config_lr.add_argument("--target", required=True)
+
+    project_init = sub.add_parser("init-project")
+    project_init.add_argument("--target", required=True)
+    project_init.add_argument("--platform", choices=["codex", "claude-code"], required=True)
+    project_init.add_argument("--profile", default="full")
+    project_init.add_argument("--dry-run", action="store_true")
+    project_init.add_argument("--apply", action="store_true")
+
+    project_verify = sub.add_parser("verify-project-governance")
+    project_verify.add_argument("--target", required=True)
+    project_verify.add_argument("--output")
 
     args = parser.parse_args(argv)
     if args.action == "audit-completion":
@@ -187,7 +272,51 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "run-guard-profile":
         if get_profile(args.profile)["status"] != "passed":
             return emit(get_profile(args.profile))
-        return emit(prepare_task(args.profile, Path(args.task_file), Path(args.output)))
+        target = Path(args.target) if args.target else Path(args.task_file).parent
+        return emit(full_guard_profile(target, Path(args.task_file), Path(args.output)))
+    if args.action == "run-skill":
+        return emit(run_skill(args.skill, Path(args.target), Path(args.task_state), Path(args.output)))
+    if args.action == "lock-scope":
+        output = Path(args.output)
+        result = prepare_task("full", Path(args.task_file), output)
+        return emit({"status": result["status"], "output": str(output), "reports": ["scope_plan_lock_report.json", "allowed_scope.md", "forbidden_scope.md", "next_allowed_stage.md"]})
+    if args.action == "check-scope":
+        return emit(run_skill("scope-plan-lock", Path(args.task_state), Path(args.task_state), Path(args.output)))
+    if args.action == "verify-implementation":
+        return emit(run_skill("implementation-reality", Path(args.target), Path(args.output), Path(args.output)))
+    if args.action == "plan-tests":
+        return emit(plan_tests(Path(args.target), Path(args.change_manifest), Path(args.output)))
+    if args.action == "verify-test-report":
+        data = json.loads(Path(args.report).read_text(encoding="utf-8"))
+        return emit({"status": "passed" if data.get("status") == "passed" and data.get("exitcode") is not None else "invalid_claim", "report": args.report})
+    if args.action == "classify-integration":
+        return emit(run_skill("integration-boundary", Path(args.target), Path(args.evidence), Path(args.output)))
+    if args.action == "verify-integration-claim":
+        return emit(run_skill("integration-boundary", Path(args.evidence), Path(args.evidence), Path(args.output)))
+    if args.action == "list-pitfalls":
+        from .guards.pitfall_memory_guard import pitfall_rules
+        return emit({"status": "passed", "pitfalls": pitfall_rules()})
+    if args.action == "explain-pitfall":
+        path = Path("pitfalls") / f"{args.id}.md"
+        return emit({"status": "passed" if path.exists() else "invalid_claim", "pitfall_id": args.id, "text": path.read_text(encoding="utf-8") if path.exists() else ""})
+    if args.action == "check-pitfalls":
+        return emit(run_skill("pitfall-memory", Path(args.task_file).parent, Path(args.task_state), Path(args.output)))
+    if args.action == "start-longrun":
+        return emit(start_longrun(Path(args.target), args.platform, Path(args.task_file), args.profile))
+    if args.action == "resume-longrun":
+        return emit(resume_longrun(Path(args.session)))
+    if args.action == "longrun-status":
+        return emit(longrun_status(Path(args.session)))
+    if args.action == "longrun-approve":
+        return emit(longrun_approve(Path(args.session), args.request))
+    if args.action == "longrun-config":
+        return emit(longrun_config(Path(args.target)))
+    if args.action == "init-project":
+        if args.apply and args.dry_run:
+            return emit({"status": "invalid", "errors": ["choose either --dry-run or --apply"]})
+        return emit(init_project(Path(args.target), args.platform, args.profile, apply=args.apply))
+    if args.action == "verify-project-governance":
+        return emit(verify_project_governance(Path(args.target), Path(args.output) if args.output else None))
     return 2
 
 

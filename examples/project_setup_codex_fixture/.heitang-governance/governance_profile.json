@@ -1,0 +1,12 @@
+{
+  "profile_id": "full",
+  "mode": "preventive",
+  "platform": "codex",
+  "default": true,
+  "lifecycle": [
+    "prepare",
+    "checkpoint",
+    "before_complete",
+    "archive"
+  ]
+}

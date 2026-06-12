@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "blocking_checks": [],
+  "checks": {
+    "implementation_reality": {
+      "status": "passed",
+      "missing": []
+    },
+    "evidence_test_gate": {
+      "status": "passed",
+      "errors": []
+    },
+    "integration_boundary": {
+      "status": "passed",
+      "errors": []
+    },
+    "scope_plan_lock": {
+      "status": "passed",
+      "violations": []
+    },
+    "pitfall_memory": {
+      "status": "passed",
+      "repeated": []
+    }
+  },
+  "allowed_claims": [
+    "completed",
+    "passed",
+    "accepted",
+    "real_integration",
+    "ready"
+  ]
+}

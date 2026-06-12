@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "required": ["profile_id", "mode", "platform", "default", "lifecycle"],
+  "properties": {
+    "profile_id": {"enum": ["full"]},
+    "mode": {"enum": ["preventive"]},
+    "platform": {"enum": ["codex", "claude-code"]},
+    "default": {"type": "boolean"},
+    "lifecycle": {"type": "array"}
+  }
+}

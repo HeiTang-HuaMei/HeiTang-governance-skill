@@ -1,0 +1,16 @@
+{
+  "auto_approve_requests": false,
+  "allow_low_risk_auto_approval": false,
+  "high_risk_actions_never_auto_approve": [
+    "delete_files",
+    "modify_forbidden_path",
+    "git_push",
+    "git_tag",
+    "release",
+    "upload_data",
+    "read_secrets",
+    "external_api_call",
+    "cross_project_write",
+    "system_config_change"
+  ]
+}

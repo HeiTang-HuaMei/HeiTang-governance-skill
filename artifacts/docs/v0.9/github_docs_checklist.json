@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "readme_zh_primary": true,
+  "readme_en_exists": true,
+  "start_here_zh_primary": true,
+  "start_here_en_exists": true,
+  "docs_zh_cn_exists": true,
+  "docs_en_exists": true,
+  "bilingual_pairs_complete": true,
+  "no_backlog_tiers": true,
+  "no_derogatory_terms": true,
+  "no_plugin_overclaim": true,
+  "no_quota_bypass_claim": true,
+  "v1_commercial_release_positioning_present": true
+}

@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "required": ["status", "mode", "target", "platform", "profile", "planned_files", "no_write_confirmation"],
+  "properties": {
+    "status": {"enum": ["passed"]},
+    "mode": {"enum": ["dry-run", "apply"]},
+    "target": {"type": "string"},
+    "platform": {"enum": ["codex", "claude-code"]},
+    "profile": {"enum": ["full"]},
+    "planned_files": {"type": "array"},
+    "no_write_confirmation": {"type": "boolean"}
+  }
+}

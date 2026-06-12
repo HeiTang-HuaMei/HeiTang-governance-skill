@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "required": ["status", "target", "platform", "profile", "enabled_skills", "errors", "warnings"],
+  "properties": {
+    "status": {"enum": ["passed", "passed_with_warnings", "needs_fix", "invalid", "blocked"]},
+    "target": {"type": "string"},
+    "platform": {"enum": ["codex", "claude-code"]},
+    "profile": {"enum": ["full"]},
+    "enabled_skills": {"type": "array"},
+    "errors": {"type": "array"},
+    "warnings": {"type": "array"}
+  }
+}

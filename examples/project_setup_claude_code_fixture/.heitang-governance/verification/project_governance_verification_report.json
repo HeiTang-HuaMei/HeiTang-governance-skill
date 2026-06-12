@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "target": "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\examples\\project_setup_claude_code_fixture",
+  "platform": "claude-code",
+  "profile": "full",
+  "enabled_skills": [
+    "longrun_guard",
+    "scope_plan_lock_guard",
+    "implementation_reality_guard",
+    "evidence_test_gate_guard",
+    "integration_boundary_guard",
+    "pitfall_memory_guard"
+  ],
+  "checks": 20,
+  "errors": [],
+  "warnings": [],
+  "project_01_touched": false
+}

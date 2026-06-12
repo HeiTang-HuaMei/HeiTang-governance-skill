@@ -78,6 +78,12 @@ def verify_install(wheel: Path) -> None:
         [str(cli), "checkpoint-task", "--help"],
         [str(cli), "before-complete", "--help"],
         [str(cli), "run-guard-profile", "--help"],
+        [str(cli), "run-skill", "--help"],
+        [str(cli), "start-longrun", "--help"],
+        [str(cli), "resume-longrun", "--help"],
+        [str(cli), "longrun-status", "--help"],
+        [str(cli), "longrun-approve", "--help"],
+        [str(cli), "verify-project-governance", "--help"],
         [str(cli), "classify-env-dependency", "--target", str(ROOT / "examples" / "dogfood_project_01_style_env_blocked")],
     ]:
         run(args, ROOT)

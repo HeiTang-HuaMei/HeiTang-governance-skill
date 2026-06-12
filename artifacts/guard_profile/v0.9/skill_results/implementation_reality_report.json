@@ -1,0 +1,15 @@
+{
+  "status": "missing_runtime",
+  "classification": "missing_runtime",
+  "skill": "implementation_reality_guard",
+  "errors": [
+    "missing implementation",
+    "missing entrypoint",
+    "missing schema_contract",
+    "missing tests",
+    "missing runtime_evidence",
+    "missing status_sync",
+    "missing boundary"
+  ],
+  "warnings": []
+}

@@ -1,0 +1,190 @@
+{
+  "status": "needs_fix",
+  "blocking_skills": [
+    "implementation-reality"
+  ],
+  "skill_results": {
+    "longrun-guard": {
+      "status": "passed",
+      "skill": "longrun_guard",
+      "runtime_status": {
+        "status": "running",
+        "resumable": true
+      },
+      "policy": {
+        "auto_approve_requests": false,
+        "allowed_low_risk_actions": [
+          "read_task_state",
+          "read_allowed_project_paths",
+          "run_declared_tests",
+          "generate_reports",
+          "write_current_task_state"
+        ],
+        "always_forbidden_auto_actions": [
+          "delete_files",
+          "modify_forbidden_path",
+          "git_push",
+          "git_tag",
+          "release",
+          "upload_data",
+          "read_secrets",
+          "call_external_api",
+          "cross_project_write",
+          "modify_system_configuration"
+        ],
+        "resume_strategy": "resume from checkpoint and next_action after transient interruption"
+      },
+      "errors": [],
+      "warnings": [],
+      "report_json": "artifacts\\guard_profile\\v0.9\\skill_results\\longrun_guard_report.json",
+      "report_md": "artifacts\\guard_profile\\v0.9\\skill_results\\longrun_guard_report.md"
+    },
+    "scope-plan-lock": {
+      "status": "passed",
+      "skill": "scope_plan_lock_guard",
+      "scope_lock": {
+        "current_goal": "",
+        "current_version": "v0.8",
+        "allowed_scope": [],
+        "forbidden_scope": [],
+        "next_allowed_stage": "implementation",
+        "disallowed_claims": [
+          "stable",
+          "release_ready",
+          "accepted"
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "report_json": "artifacts\\guard_profile\\v0.9\\skill_results\\scope_plan_lock_report.json",
+      "report_md": "artifacts\\guard_profile\\v0.9\\skill_results\\scope_plan_lock_report.md"
+    },
+    "implementation-reality": {
+      "status": "missing_runtime",
+      "classification": "missing_runtime",
+      "skill": "implementation_reality_guard",
+      "errors": [
+        "missing implementation",
+        "missing entrypoint",
+        "missing schema_contract",
+        "missing tests",
+        "missing runtime_evidence",
+        "missing status_sync",
+        "missing boundary"
+      ],
+      "warnings": [],
+      "report_json": "artifacts\\guard_profile\\v0.9\\skill_results\\implementation_reality_report.json",
+      "report_md": "artifacts\\guard_profile\\v0.9\\skill_results\\implementation_reality_report.md"
+    },
+    "evidence-test-gate": {
+      "status": "passed",
+      "skill": "evidence_test_gate_guard",
+      "test_levels": [
+        "unit",
+        "integration",
+        "cli_smoke",
+        "negative",
+        "boundary",
+        "regression",
+        "contract_schema",
+        "artifact_manifest_checksum",
+        "docs_truth_surface"
+      ],
+      "errors": [],
+      "warnings": [],
+      "report_json": "artifacts\\guard_profile\\v0.9\\skill_results\\evidence_test_gate_report.json",
+      "report_md": "artifacts\\guard_profile\\v0.9\\skill_results\\evidence_test_gate_report.md"
+    },
+    "integration-boundary": {
+      "status": "passed",
+      "skill": "integration_boundary_guard",
+      "integration_level": "reference_only",
+      "errors": [],
+      "warnings": [],
+      "report_json": "artifacts\\guard_profile\\v0.9\\skill_results\\integration_boundary_report.json",
+      "report_md": "artifacts\\guard_profile\\v0.9\\skill_results\\integration_boundary_report.md"
+    },
+    "pitfall-memory": {
+      "status": "passed",
+      "skill": "pitfall_memory_guard",
+      "loaded_pitfalls": [
+        {
+          "pitfall_id": "oral_completion",
+          "trigger_condition": "oral_completion",
+          "wrong_pattern": "oral completion",
+          "prevention_rule": "block oral_completion",
+          "required_check": "implementation_reality_guard",
+          "related_skill": "implementation_reality_guard"
+        },
+        {
+          "pitfall_id": "fake_real_integration",
+          "trigger_condition": "fake_real_integration",
+          "wrong_pattern": "fake real integration",
+          "prevention_rule": "block fake_real_integration",
+          "required_check": "integration_boundary_guard",
+          "related_skill": "integration_boundary_guard"
+        },
+        {
+          "pitfall_id": "env_blocked_as_failed",
+          "trigger_condition": "env_blocked_as_failed",
+          "wrong_pattern": "env blocked as failed",
+          "prevention_rule": "block env_blocked_as_failed",
+          "required_check": "evidence_test_gate_guard",
+          "related_skill": "evidence_test_gate_guard"
+        },
+        {
+          "pitfall_id": "skipped_as_passed",
+          "trigger_condition": "skipped_as_passed",
+          "wrong_pattern": "skipped as passed",
+          "prevention_rule": "block skipped_as_passed",
+          "required_check": "evidence_test_gate_guard",
+          "related_skill": "evidence_test_gate_guard"
+        },
+        {
+          "pitfall_id": "ui_static_as_runtime",
+          "trigger_condition": "ui_static_as_runtime",
+          "wrong_pattern": "ui static as runtime",
+          "prevention_rule": "block ui_static_as_runtime",
+          "required_check": "implementation_reality_guard",
+          "related_skill": "implementation_reality_guard"
+        },
+        {
+          "pitfall_id": "release_scope_drift",
+          "trigger_condition": "release_scope_drift",
+          "wrong_pattern": "release scope drift",
+          "prevention_rule": "block release_scope_drift",
+          "required_check": "scope_plan_lock_guard",
+          "related_skill": "scope_plan_lock_guard"
+        },
+        {
+          "pitfall_id": "longrun_context_loss",
+          "trigger_condition": "longrun_context_loss",
+          "wrong_pattern": "longrun context loss",
+          "prevention_rule": "block longrun_context_loss",
+          "required_check": "longrun_guard",
+          "related_skill": "longrun_guard"
+        },
+        {
+          "pitfall_id": "truth_surface_drift",
+          "trigger_condition": "truth_surface_drift",
+          "wrong_pattern": "truth surface drift",
+          "prevention_rule": "block truth_surface_drift",
+          "required_check": "scope_plan_lock_guard",
+          "related_skill": "scope_plan_lock_guard"
+        },
+        {
+          "pitfall_id": "forbidden_project_touch",
+          "trigger_condition": "forbidden_project_touch",
+          "wrong_pattern": "forbidden project touch",
+          "prevention_rule": "block forbidden_project_touch",
+          "required_check": "scope_plan_lock_guard",
+          "related_skill": "scope_plan_lock_guard"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "report_json": "artifacts\\guard_profile\\v0.9\\skill_results\\pitfall_memory_report.json",
+      "report_md": "artifacts\\guard_profile\\v0.9\\skill_results\\pitfall_memory_report.md"
+    }
+  }
+}

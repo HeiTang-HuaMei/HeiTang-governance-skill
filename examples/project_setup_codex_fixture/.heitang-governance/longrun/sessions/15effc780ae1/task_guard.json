@@ -1,0 +1,60 @@
+{
+  "task_id": "longrun",
+  "goal": "exercise longrun controller",
+  "boundaries": [],
+  "forbidden_actions": [],
+  "enabled_skills": [
+    "longrun_guard",
+    "scope_plan_lock_guard",
+    "implementation_reality_guard",
+    "evidence_test_gate_guard",
+    "integration_boundary_guard",
+    "pitfall_memory_guard"
+  ],
+  "high_risks": [],
+  "required_evidence": [
+    "checkpoint",
+    "resume_protocol"
+  ],
+  "completion_definition": [],
+  "scope_lock": {
+    "current_goal": "exercise longrun controller",
+    "current_version": "v0.8",
+    "allowed_scope": [
+      "v0.9"
+    ],
+    "forbidden_scope": [
+      "Project_01"
+    ],
+    "next_allowed_stage": "implementation",
+    "disallowed_claims": [
+      "stable",
+      "release_ready",
+      "accepted"
+    ]
+  },
+  "longrun": {
+    "auto_approve_requests": false,
+    "allowed_low_risk_actions": [
+      "read_task_state",
+      "read_allowed_project_paths",
+      "run_declared_tests",
+      "generate_reports",
+      "write_current_task_state"
+    ],
+    "always_forbidden_auto_actions": [
+      "delete_files",
+      "modify_forbidden_path",
+      "git_push",
+      "git_tag",
+      "release",
+      "upload_data",
+      "read_secrets",
+      "call_external_api",
+      "cross_project_write",
+      "modify_system_configuration"
+    ],
+    "resume_strategy": "resume from checkpoint and next_action after transient interruption"
+  },
+  "prepared_at": 1781287939
+}

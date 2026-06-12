@@ -1,66 +1,63 @@
-# HeiTang Codex Governance Skills
+# HeiTang Governance Skills
 
-Reusable governance skills distilled from Codex project-operation failure modes: premature completion claims, long-task interruption loss, missing test evidence, accidental external integration, document truth drift, and UI/Core drift.
+中文 | [English](README.en.md)
 
-This is not a business runtime project. It does not depend on HeiTang KB Forge and does not modify Project_01.
+HeiTang Governance Skills 是面向 Codex / Claude Code 的项目级 6-Skill AI 编程治理包。它通过任务前预防、执行中 checkpoint、完成前门禁和防重复坑规则，帮助用户减少长任务失控、假完成、漏测试、假接入、目标漂移和重复踩坑。
 
-Status: v0.8 Six-Skill Preventive Core alpha.
+## 项目定位
 
-This is detached zip install verified and offline executable package verified. It is not a formal release, stable, release ready, production ready, GitHub ready, or PyPI ready.
-This repository does not scan, write to, fix, or audit Project_01.
+这是以 `heitang-governance` CLI 为真实执行入口的本地治理工具包。v0.9 定位为 commercial hardening candidate，v1.0 定位为 commercial stable release。
 
-Product positioning: Codex + Claude Code six-skill preventive governance core.
+## 解决什么问题
 
-The `heitang-governance` CLI is the only real execution entrypoint. Codex-compatible, Claude-compatible, and generic exports are rules, checklists, snippets, usage notes, and offline smoke scripts. They are not plugins, IDE plugins, automatic installers, or platform-native integrations.
+它把范围锁定、实现真实性、测试证据、接入边界、长任务恢复和历史坑规则放进同一条可验证生命周期。
 
-The default Full Guard Profile prevents scope drift, false implementation claims, weak evidence, exaggerated integration, repeated pitfalls, and long-run context loss before completion.
+## 支持平台
 
-## v0.2 Scope
+主线支持 Codex 项目的 `AGENTS.md` 与 Claude Code 项目的 `CLAUDE.md`。它不是插件、不是 marketplace 包、不是云服务。
 
-- `heitang-codex-completion-auditor`
-- `heitang-codex-longrun-guard`
-- `heitang-evidence-gate-runner`
-- `external_integration_judge`
-- `stability_gate`
-- `truth_surface_sync`
+## 六个 Governance Skills
 
-## CLI
+LongRun Guard、Scope & Plan Lock Guard、Implementation Reality Guard、Evidence & Test Gate Guard、Integration Boundary Guard、Pitfall Memory Guard。
 
-```bash
-heitang-governance audit-completion --target examples/completion_audit/real_integration
-heitang-governance init-longrun --target .tmp/longrun
-heitang-governance validate-longrun --target .tmp/longrun
-heitang-governance run-evidence-gate --name compile --command "python -m compileall src"
-heitang-governance judge-external-integration --target examples/external_integration/real
-heitang-governance check-truth-surface --target .
-heitang-governance append-heartbeat --state-dir .tmp/longrun --phase resume --status recovered
-heitang-governance summarize-gate --gate-dir .evidence_gate
-heitang-governance plan-stability-gate --change-manifest examples/stability/change_manifest.json --output .tmp/stability
-heitang-governance validate-report --report report.json --schema schema.json
-heitang-governance build-audit-ledger --reports examples/dogfood_project_01_readonly_audit/expected --output .tmp/ledger
-heitang-governance check-workspace-memory-lock --target . --output .tmp/memory
-heitang-governance check-core-ui-contract --target examples/dogfood_project_01_readonly_audit/core_ui_contract --output .tmp/core-ui
-heitang-governance classify-env-dependency --target examples/dogfood_project_01_style_env_blocked --output .tmp/env
-heitang-governance check-release-scope --target examples/dogfood_project_01_style_release_scope --output .tmp/release
-```
+## Full Guard Profile
 
-## Local Package
+默认全开六个 Skill，并执行 `prepare`、`checkpoint`、`before_complete`、`archive` 生命周期。单独运行 Skill 仅用于高级诊断。
+
+## 快速开始
 
 ```powershell
-python scripts\build_release_artifact.py
-python scripts\verify_release_artifact.py
-python scripts\verify_detached_zip_install.py
-python scripts\check_artifact_reproducibility.py
-python scripts\build_skill_exports.py
-python scripts\verify_skill_exports.py
-.\install\install_local_venv.ps1
-.\install\smoke_windows.ps1
+heitang-governance init-project --target <项目路径> --platform codex --profile full
+heitang-governance init-project --target <项目路径> --platform codex --profile full --apply
+heitang-governance verify-project-governance --target <项目路径>
 ```
 
-## Validation
+不传 `--apply` 时默认 dry-run，不写目标项目。
 
-```bash
-python -m pytest
-python -m compileall .
-git diff --check
-```
+## Codex 项目启用
+
+使用 `--platform codex`，审阅计划后执行 `--apply`。工具只管理 `AGENTS.md` 的 HeiTang managed block，并保留用户原文。
+
+## Claude Code 项目启用
+
+使用 `--platform claude-code`。工具写入 `CLAUDE.md` managed block 和 `.heitang-governance/` 配置，不声称平台原生集成。
+
+## 常见防坑规则
+
+没有证据不能说完成；测试不足不能说 passed；`reference_only` 不能说 `real_integration`；`env_blocked`、`skipped`、`deferred` 不能写成 passed；Project_01 永久禁止触碰。
+
+## LongRun Guard 边界
+
+LongRun Guard 不能绕过平台额度，也不能保证永不出现 429。它保存 checkpoint、恢复协议和下一步动作，让任务在条件恢复后继续。
+
+## 商用版路线
+
+v0.9 完成项目级治理硬化和双语文档基础。v1.0 commercial stable release 需要通过 security、public repository、release candidate 和 governance effectiveness gates。
+
+## 安全与隐私
+
+默认 dry-run；不联网、不读取密钥、不上传数据、不自动 push、tag 或 release。详见 [SECURITY.md](SECURITY.md)。
+
+## License
+
+见 [LICENSE](LICENSE)。

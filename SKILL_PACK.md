@@ -2,7 +2,7 @@
 
 Version: `0.5.0-alpha`
 
-Stage: `six_skill_preventive_core_alpha`
+Stage: `project_level_governance_hardening_candidate`
 
 Entrypoint: `heitang-governance`
 

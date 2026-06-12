@@ -1,31 +1,59 @@
 # Adapter Rule Export Manifest
 
-Stage: `six_skill_preventive_core_alpha`
+Stage: `project_level_governance_hardening_candidate`
 
 ## Files
-- `claude-code/heitang-governance-claude-code-skill/CLAUDE.snippet.md` `cd6ad386edb510a1f9a17d0d72dbb5472188feb28faaa232ba21346c41bd5e28`
-- `claude-code/heitang-governance-claude-code-skill/README.md` `6942ca20c047a52ed6b1e0dc03a194526b9d5bcd0bb04c1f6b9ef0faf7e1544f`
+- `claude-code/heitang-governance-claude-code-skill/CLAUDE.snippet.md` `3d4fe3a7d551f14ae78f1386c0856e0c23d000ba123ab4744c6357b907aafaf7`
+- `claude-code/heitang-governance-claude-code-skill/README.md` `38dddbb10e5b062fd415afe3d8ded841f7cab0dee21328d36c2fd474dd781c65`
 - `claude-code/heitang-governance-claude-code-skill/resources/completion_audit_checklist.md` `ec8266f9b3faca3ee68f6e3dbcf4db023ff2fafe3400268236f21a541712f02e`
 - `claude-code/heitang-governance-claude-code-skill/resources/evidence_gate_checklist.md` `00513b117274aba95e2a0e543d458daa18813cf4586fba62698318c81c574830`
 - `claude-code/heitang-governance-claude-code-skill/resources/external_integration_checklist.md` `cf05e96e1411ae89211481e1e5052530e81c4cef479a2c77dee463276a1fda01`
 - `claude-code/heitang-governance-claude-code-skill/resources/forbidden_path_policy.md` `79bba6fcc87a2ccc10afb38bc5fafab73f7db5291d720e616d33c91c4603e605`
 - `claude-code/heitang-governance-claude-code-skill/resources/guard_profiles/full.md` `1390c36feb4983b06517fcb018494182c2c544b2d18bcce4d1eca04c3ab722fe`
 - `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/core.md` `846da66cda3b1a8b43cf5e8081d1a624acdc9e562bf8520bc388877f3d0ce933`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/docs_truth_surface_conflict.md` `68a8a2d39bc19a2279a43fa1ede4b6a29ad93cd47981b31be273b3248b9457f6`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/env_blocked_as_failed.md` `357916509766cf6d65d982c64cb863cd94f687edee8bc72fa889f7f6ea57f992`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/external_runtime_overclaim.md` `ee43861f3ef29d0e98330cf62545433c9409f994a1c454866d7ae89d5cd16b19`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/fake_real_integration.md` `5e5fd0d4c02ad063d05597a0b098f9cb5dd27f0b4cfccf7cabf4401ced177248`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/forbidden_project_touch.md` `b442372662bc97eb5b079fe32acb18b63b363bb47cfc39fec37a7a1d4b7fab97`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/full_gate_exit_code_loss.md` `8944911124d0f94d4dacdbbf7df35c9d914d189e0224b800eaedd2931f6b8d5f`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/longrun_context_loss.md` `d1c46328d76117c709a1a2d4011dc6bd0897144e7600eddef5579cc9ab0e1f2a`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/oral_completion.md` `f36167e9f80135b5937f153160c5a0eab409fad5ed88d7829d827c0dab610aca`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/release_scope_drift.md` `0e44ac22fa0ca0abecde579831c42ddd793380525c60bf37305a369042b997ae`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/skipped_as_passed.md` `929edac0d1a48d83ff29a7fbaaca682696295d8cab45879ee1e476a720a52b1d`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/truth_surface_drift.md` `61b8e91ae18dea5fa0b9a33150cfde32ebdca238a5d8837c6d5b98605396a92b`
+- `claude-code/heitang-governance-claude-code-skill/resources/pitfalls/ui_static_as_runtime.md` `3e04fffde6f6622c48ed0c5499229f7505596989129a3ee6eb96cfb95c55c9f2`
+- `claude-code/heitang-governance-claude-code-skill/resources/project_setup/README.md` `7e49d900a400dc1a9df03d2fd68e247d7a884d9953afb365648e1fe4337f6218`
 - `claude-code/heitang-governance-claude-code-skill/resources/release_scope_checklist.md` `740f2ac2ec063f48941e63dc915f2c8eabe55137be3c3509eac4d04e6c27536a`
+- `claude-code/heitang-governance-claude-code-skill/resources/runtime_gates/README.md` `d69d73e1ad37cd2eab81ea66655b632bb0309e14d51dfe71c47a4783cee5252a`
 - `claude-code/heitang-governance-claude-code-skill/resources/six_skills/README.md` `2c76d4388a30d5e48c8ee626e3148b32ac2c11b22fb3d10766b2f51da3b393d0`
 - `claude-code/heitang-governance-claude-code-skill/resources/status_taxonomy.md` `8fdcb72b456bb7cd6dbc23dbe679a79a643ba5a4c21ed74a47e0e36ac1938c12`
 - `claude-code/heitang-governance-claude-code-skill/resources/task_lifecycle/lifecycle.md` `6270683c4fff7fa0389208b6265824852089c141e45fdef94b52e75017db99c4`
 - `claude-code/heitang-governance-claude-code-skill/scripts/run_governance_smoke.ps1` `983f66468c8c74b6ea7cc96510c1d2d7c462fea8a64484af22dcdf9c5a941f05`
-- `claude-code/heitang-governance-claude-code-skill/SKILL.md` `9b50eb6d902849f2cf6482820c17859c9f03978a295d27402b1f24e595568acc`
-- `codex/heitang-governance-codex-skill/AGENTS.snippet.md` `56b760158b7e0b457aee9f88dc4b228ff6595ea4c027775aaa0025fd21e844c4`
-- `codex/heitang-governance-codex-skill/README.md` `708843ac0d8f03b89149abbe76d82f3148ccfbc376bc99ffad7ddd21201046dc`
+- `claude-code/heitang-governance-claude-code-skill/SKILL.md` `6f3fe7c7208c3ef4e760e295771acf8190170bcee24bf2aaa88eb579696e5ec5`
+- `codex/heitang-governance-codex-skill/AGENTS.snippet.md` `3d4fe3a7d551f14ae78f1386c0856e0c23d000ba123ab4744c6357b907aafaf7`
+- `codex/heitang-governance-codex-skill/README.md` `45b816f0993365ae8474923491dc43b8ac4fbbb9e3fd6922d0b5190fdc92584a`
 - `codex/heitang-governance-codex-skill/resources/completion_audit_checklist.md` `ec8266f9b3faca3ee68f6e3dbcf4db023ff2fafe3400268236f21a541712f02e`
 - `codex/heitang-governance-codex-skill/resources/evidence_gate_checklist.md` `00513b117274aba95e2a0e543d458daa18813cf4586fba62698318c81c574830`
 - `codex/heitang-governance-codex-skill/resources/external_integration_checklist.md` `cf05e96e1411ae89211481e1e5052530e81c4cef479a2c77dee463276a1fda01`
 - `codex/heitang-governance-codex-skill/resources/forbidden_path_policy.md` `79bba6fcc87a2ccc10afb38bc5fafab73f7db5291d720e616d33c91c4603e605`
 - `codex/heitang-governance-codex-skill/resources/guard_profiles/full.md` `1390c36feb4983b06517fcb018494182c2c544b2d18bcce4d1eca04c3ab722fe`
 - `codex/heitang-governance-codex-skill/resources/pitfalls/core.md` `846da66cda3b1a8b43cf5e8081d1a624acdc9e562bf8520bc388877f3d0ce933`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/docs_truth_surface_conflict.md` `68a8a2d39bc19a2279a43fa1ede4b6a29ad93cd47981b31be273b3248b9457f6`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/env_blocked_as_failed.md` `357916509766cf6d65d982c64cb863cd94f687edee8bc72fa889f7f6ea57f992`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/external_runtime_overclaim.md` `ee43861f3ef29d0e98330cf62545433c9409f994a1c454866d7ae89d5cd16b19`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/fake_real_integration.md` `5e5fd0d4c02ad063d05597a0b098f9cb5dd27f0b4cfccf7cabf4401ced177248`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/forbidden_project_touch.md` `b442372662bc97eb5b079fe32acb18b63b363bb47cfc39fec37a7a1d4b7fab97`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/full_gate_exit_code_loss.md` `8944911124d0f94d4dacdbbf7df35c9d914d189e0224b800eaedd2931f6b8d5f`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/longrun_context_loss.md` `d1c46328d76117c709a1a2d4011dc6bd0897144e7600eddef5579cc9ab0e1f2a`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/oral_completion.md` `f36167e9f80135b5937f153160c5a0eab409fad5ed88d7829d827c0dab610aca`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/release_scope_drift.md` `0e44ac22fa0ca0abecde579831c42ddd793380525c60bf37305a369042b997ae`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/skipped_as_passed.md` `929edac0d1a48d83ff29a7fbaaca682696295d8cab45879ee1e476a720a52b1d`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/truth_surface_drift.md` `61b8e91ae18dea5fa0b9a33150cfde32ebdca238a5d8837c6d5b98605396a92b`
+- `codex/heitang-governance-codex-skill/resources/pitfalls/ui_static_as_runtime.md` `3e04fffde6f6622c48ed0c5499229f7505596989129a3ee6eb96cfb95c55c9f2`
+- `codex/heitang-governance-codex-skill/resources/project_setup/README.md` `7e49d900a400dc1a9df03d2fd68e247d7a884d9953afb365648e1fe4337f6218`
 - `codex/heitang-governance-codex-skill/resources/release_scope_checklist.md` `740f2ac2ec063f48941e63dc915f2c8eabe55137be3c3509eac4d04e6c27536a`
+- `codex/heitang-governance-codex-skill/resources/runtime_gates/README.md` `d69d73e1ad37cd2eab81ea66655b632bb0309e14d51dfe71c47a4783cee5252a`
 - `codex/heitang-governance-codex-skill/resources/six_skills/README.md` `2c76d4388a30d5e48c8ee626e3148b32ac2c11b22fb3d10766b2f51da3b393d0`
 - `codex/heitang-governance-codex-skill/resources/status_taxonomy.md` `8fdcb72b456bb7cd6dbc23dbe679a79a643ba5a4c21ed74a47e0e36ac1938c12`
 - `codex/heitang-governance-codex-skill/resources/task_lifecycle/lifecycle.md` `6270683c4fff7fa0389208b6265824852089c141e45fdef94b52e75017db99c4`
@@ -42,7 +70,21 @@ Stage: `six_skill_preventive_core_alpha`
 - `generic/heitang-governance-agent-skill/resources/forbidden_path_policy.md` `79bba6fcc87a2ccc10afb38bc5fafab73f7db5291d720e616d33c91c4603e605`
 - `generic/heitang-governance-agent-skill/resources/guard_profiles/full.md` `1390c36feb4983b06517fcb018494182c2c544b2d18bcce4d1eca04c3ab722fe`
 - `generic/heitang-governance-agent-skill/resources/pitfalls/core.md` `846da66cda3b1a8b43cf5e8081d1a624acdc9e562bf8520bc388877f3d0ce933`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/docs_truth_surface_conflict.md` `68a8a2d39bc19a2279a43fa1ede4b6a29ad93cd47981b31be273b3248b9457f6`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/env_blocked_as_failed.md` `357916509766cf6d65d982c64cb863cd94f687edee8bc72fa889f7f6ea57f992`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/external_runtime_overclaim.md` `ee43861f3ef29d0e98330cf62545433c9409f994a1c454866d7ae89d5cd16b19`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/fake_real_integration.md` `5e5fd0d4c02ad063d05597a0b098f9cb5dd27f0b4cfccf7cabf4401ced177248`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/forbidden_project_touch.md` `b442372662bc97eb5b079fe32acb18b63b363bb47cfc39fec37a7a1d4b7fab97`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/full_gate_exit_code_loss.md` `8944911124d0f94d4dacdbbf7df35c9d914d189e0224b800eaedd2931f6b8d5f`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/longrun_context_loss.md` `d1c46328d76117c709a1a2d4011dc6bd0897144e7600eddef5579cc9ab0e1f2a`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/oral_completion.md` `f36167e9f80135b5937f153160c5a0eab409fad5ed88d7829d827c0dab610aca`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/release_scope_drift.md` `0e44ac22fa0ca0abecde579831c42ddd793380525c60bf37305a369042b997ae`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/skipped_as_passed.md` `929edac0d1a48d83ff29a7fbaaca682696295d8cab45879ee1e476a720a52b1d`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/truth_surface_drift.md` `61b8e91ae18dea5fa0b9a33150cfde32ebdca238a5d8837c6d5b98605396a92b`
+- `generic/heitang-governance-agent-skill/resources/pitfalls/ui_static_as_runtime.md` `3e04fffde6f6622c48ed0c5499229f7505596989129a3ee6eb96cfb95c55c9f2`
+- `generic/heitang-governance-agent-skill/resources/project_setup/README.md` `7e49d900a400dc1a9df03d2fd68e247d7a884d9953afb365648e1fe4337f6218`
 - `generic/heitang-governance-agent-skill/resources/release_scope_checklist.md` `740f2ac2ec063f48941e63dc915f2c8eabe55137be3c3509eac4d04e6c27536a`
+- `generic/heitang-governance-agent-skill/resources/runtime_gates/README.md` `d69d73e1ad37cd2eab81ea66655b632bb0309e14d51dfe71c47a4783cee5252a`
 - `generic/heitang-governance-agent-skill/resources/six_skills/README.md` `2c76d4388a30d5e48c8ee626e3148b32ac2c11b22fb3d10766b2f51da3b393d0`
 - `generic/heitang-governance-agent-skill/resources/status_taxonomy.md` `8fdcb72b456bb7cd6dbc23dbe679a79a643ba5a4c21ed74a47e0e36ac1938c12`
 - `generic/heitang-governance-agent-skill/resources/task_lifecycle/lifecycle.md` `6270683c4fff7fa0389208b6265824852089c141e45fdef94b52e75017db99c4`

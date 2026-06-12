@@ -1,0 +1,1 @@
+﻿{"implementation":{"implementation":true,"entrypoint":true,"schema_contract":true,"tests":true,"runtime_evidence":true,"status_sync":true,"boundary":true},"evidence":{"status":"passed","actual_status":"passed","exitcode":0,"log_or_report":true},"integration":{"claimed_level":"real_integration","actual_level":"real_integration"},"scope":{},"pitfalls":{"observed_pitfalls":[]}}

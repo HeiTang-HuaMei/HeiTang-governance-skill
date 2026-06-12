@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "skill": "scope_plan_lock_guard",
+  "scope_lock": {
+    "current_goal": "",
+    "current_version": "v0.8",
+    "allowed_scope": [],
+    "forbidden_scope": [],
+    "next_allowed_stage": "implementation",
+    "disallowed_claims": [
+      "stable",
+      "release_ready",
+      "accepted"
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}

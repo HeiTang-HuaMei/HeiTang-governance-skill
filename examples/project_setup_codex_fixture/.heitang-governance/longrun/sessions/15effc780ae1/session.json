@@ -1,0 +1,8 @@
+{
+  "session_id": "15effc780ae1",
+  "target": "examples\\project_setup_codex_fixture",
+  "platform": "codex",
+  "task_file": "examples\\tasks\\longrun_task.md",
+  "profile": "full",
+  "status": "running"
+}

@@ -14,7 +14,14 @@ from .scope_plan_lock_guard import evaluate_scope, scope_lock
 
 
 def _read(path: Path) -> dict:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    text = Path(path).read_text(encoding="utf-8").strip()
+    if text.startswith("{"):
+        return json.loads(text)
+    start = text.find("{")
+    end = text.rfind("}")
+    if start >= 0 and end > start:
+        return json.loads(text[start : end + 1])
+    return {"task_id": Path(path).stem, "goal": text}
 
 
 def _write_json(path: Path, data: dict) -> None:

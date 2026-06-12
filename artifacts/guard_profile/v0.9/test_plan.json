@@ -1,0 +1,51 @@
+{
+  "task_id": "sample",
+  "levels": [
+    {
+      "level": "unit",
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "level": "integration",
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "level": "cli_smoke",
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "level": "negative",
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "level": "boundary",
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "level": "regression",
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "level": "contract_schema",
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "level": "artifact_manifest_checksum",
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "level": "docs_truth_surface",
+      "required": true,
+      "status": "pending"
+    }
+  ],
+  "qa_grade": true
+}

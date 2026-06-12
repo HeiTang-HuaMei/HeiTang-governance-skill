@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9
+
+- Added safe project-level setup and verification for Codex and Claude Code.
+- Added idempotent managed blocks and `.heitang-governance/` configuration.
+- Added the twelve-rule Pitfall Memory Pack.
+- Added Chinese-primary and English-mirror GitHub documentation.
+
 ## 0.8.0 - Six-Skill Preventive Core Alpha
 
 - Added Full Guard Profile with six preventive governance skills.

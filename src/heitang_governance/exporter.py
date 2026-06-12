@@ -6,6 +6,8 @@ import shutil
 import time
 from pathlib import Path
 
+from .project_setup.managed_block import governance_block
+
 
 TARGETS = ("codex", "claude-code", "generic")
 FORBIDDEN_POLICY = (
@@ -41,7 +43,18 @@ def _resources(root: Path) -> None:
     _write(root / "resources" / "six_skills" / "README.md", "# Six Skills\n\nLongRun, Scope & Plan Lock, Implementation Reality, Evidence & Test Gate, Integration Boundary, and Pitfall Memory.\n")
     _write(root / "resources" / "guard_profiles" / "full.md", "# Full Guard Profile\n\nApply all six skills before implementation.\n")
     _write(root / "resources" / "task_lifecycle" / "lifecycle.md", "# Task Lifecycle\n\nRun prepare-task, checkpoint-task, and before-complete.\n")
+    _write(root / "resources" / "runtime_gates" / "README.md", "# Six-Skill Runtime Gates\n\nUse `heitang-governance run-skill` for longrun-guard, scope-plan-lock, implementation-reality, evidence-test-gate, integration-boundary, and pitfall-memory. Use `run-guard-profile --profile full` to aggregate all six gates.\n")
     _write(root / "resources" / "pitfalls" / "core.md", "# Core Pitfalls\n\nBlock oral completion, fake integration, status confusion, scope drift, context loss, and forbidden-project touch.\n")
+    _write(
+        root / "resources" / "project_setup" / "README.md",
+        "# Project Setup\n\n"
+        "Use `heitang-governance init-project` in dry-run mode first. Add `--apply` only after reviewing the plan. "
+        "Verify with `heitang-governance verify-project-governance`.\n",
+    )
+    pitfalls = Path(__file__).resolve().parents[2] / "pitfalls"
+    if pitfalls.is_dir():
+        for source in pitfalls.glob("*.md"):
+            _write(root / "resources" / "pitfalls" / source.name, source.read_text(encoding="utf-8"))
 
 
 def _smoke_script(root: Path) -> None:
@@ -64,13 +77,9 @@ def _codex(root: Path) -> None:
     )
     _write(
         root / "AGENTS.snippet.md",
-        "# Governance Rules\n\n"
-        f"{CLI_POSITIONING}\n\n{FORBIDDEN_POLICY}\n\n"
-        "- Do not claim oral completion.\n"
-        "- Require files, entrypoints, tests, evidence, and ledger alignment.\n"
-        "- Distinguish real_integration, reference_only, needs_strengthening, and invalid_claim.\n",
+        governance_block() + "\n",
     )
-    _write(root / "README.md", "# Codex-Compatible Rule Export\n\nThis is not a plugin or platform-native integration. Copy `AGENTS.snippet.md` into project governance instructions, read `SKILL.md` as rules, and run the `heitang-governance` CLI manually.\n")
+    _write(root / "README.md", "# Codex-Compatible Rule Export\n\nThis is not a platform extension. Copy `AGENTS.snippet.md` into project governance instructions, read `SKILL.md` as rules, and run the `heitang-governance` CLI manually. Runtime gates are available through `run-skill` and `run-guard-profile --profile full`.\n")
     _resources(root)
     _smoke_script(root)
 
@@ -81,11 +90,11 @@ def _claude(root: Path) -> None:
         "---\nname: heitang-governance-claude-code-skill\ndescription: Trigger before and during coding tasks to apply the six-skill preventive lifecycle.\n---\n\n"
         "# HeiTang Governance Claude Code Rule Adapter\n\n"
         f"{CLI_POSITIONING}\n\n{FORBIDDEN_POLICY}\n\n"
-        "Use HeiTang Governance Skills before and during coding tasks. Apply `prepare-task`, `checkpoint-task`, and `before-complete`. "
+        "Use HeiTang Governance Skills before and during coding tasks. Apply `prepare-task`, `checkpoint-task`, `run-skill`, `run-guard-profile`, and `before-complete`. "
         "Do not treat this as a plugin or cloud service. Never convert deferred or environment-blocked work into passed.\n",
     )
-    _write(root / "CLAUDE.snippet.md", "# Claude Code Governance Rules\n\nApply Full Guard Profile before implementation. Use prepare-task, checkpoint-task, and before-complete. Project_01 touch policy: forbidden.\n")
-    _write(root / "README.md", "# Claude Code-Compatible Rule Export\n\nThis is not a plugin, cloud service, automatic installer, or native runtime integration. Use the folder as local rules and run the `heitang-governance` CLI manually.\n")
+    _write(root / "CLAUDE.snippet.md", governance_block() + "\n")
+    _write(root / "README.md", "# Claude Code-Compatible Rule Export\n\nThis is not a platform extension, cloud service, or automatic installer. Use the folder as local rules and run the `heitang-governance` CLI manually. Runtime gates are available through `run-skill` and `run-guard-profile --profile full`.\n")
     _resources(root)
     _smoke_script(root)
 
@@ -139,7 +148,7 @@ def build_export_manifest(output: Path, manifest_json: Path, manifest_md: Path) 
         "supported_targets": list(TARGETS),
         "exported_at": int(time.time()),
         "source_version": "0.5.0a0",
-        "skill_pack_stage": "six_skill_preventive_core_alpha",
+        "skill_pack_stage": "project_level_governance_hardening_candidate",
         "files": files,
         "checksums": {item["path"]: item["sha256"] for item in files},
         "offline_capable": True,
@@ -147,10 +156,10 @@ def build_export_manifest(output: Path, manifest_json: Path, manifest_md: Path) 
         "external_api_required": False,
         "project_01_touch_policy": "forbidden",
         "install_notes": "Copy or reference the adapter rules, then run heitang-governance manually.",
-        "known_limits": ["Alpha rule export", "Not a plugin", "No platform-native integration", "No external project writes"],
+        "known_limits": ["Project-level hardening candidate", "Not a platform extension", "No external project writes"],
     }
     manifest_json.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    lines = ["# Adapter Rule Export Manifest", "", "Stage: `six_skill_preventive_core_alpha`", "", "## Files"]
+    lines = ["# Adapter Rule Export Manifest", "", "Stage: `project_level_governance_hardening_candidate`", "", "## Files"]
     lines.extend(f"- `{item['path']}` `{item['sha256']}`" for item in files)
     manifest_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return manifest

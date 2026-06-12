@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "skill": "longrun_guard",
+  "runtime_status": {
+    "status": "running",
+    "resumable": true
+  },
+  "policy": {
+    "auto_approve_requests": false,
+    "allowed_low_risk_actions": [
+      "read_task_state",
+      "read_allowed_project_paths",
+      "run_declared_tests",
+      "generate_reports",
+      "write_current_task_state"
+    ],
+    "always_forbidden_auto_actions": [
+      "delete_files",
+      "modify_forbidden_path",
+      "git_push",
+      "git_tag",
+      "release",
+      "upload_data",
+      "read_secrets",
+      "call_external_api",
+      "cross_project_write",
+      "modify_system_configuration"
+    ],
+    "resume_strategy": "resume from checkpoint and next_action after transient interruption"
+  },
+  "errors": [],
+  "warnings": []
+}
