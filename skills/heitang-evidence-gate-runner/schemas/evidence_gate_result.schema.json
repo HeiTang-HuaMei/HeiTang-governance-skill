@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["name", "status", "exitcode", "log_head", "log_tail"],
+  "properties": {
+    "name": {"type": "string"},
+    "status": {
+      "enum": ["passed", "failed", "deferred", "env_blocked", "baseline_reused", "invalid_claim"]
+    },
+    "exitcode": {"type": "integer"},
+    "log_head": {"type": "array"},
+    "log_tail": {"type": "array"}
+  }
+}

@@ -1,0 +1,2 @@
+[console_scripts]
+heitang-governance = heitang_governance.cli:main

@@ -1,0 +1,18 @@
+# Audit Schema
+
+Completion audit statuses:
+
+- `real_integration`
+- `needs_strengthening`
+- `reference_only`
+- `stop_integration`
+- `invalid_claim`
+
+Evidence gate statuses:
+
+- `passed`
+- `failed`
+- `deferred`
+- `env_blocked`
+- `baseline_reused`
+- `invalid_claim`

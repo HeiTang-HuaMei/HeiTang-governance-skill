@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heitang-codex-governance-skills"
+version = "0.1.0"
+description = "Reusable Codex governance skills for completion audits, long-run recovery, and evidence gates."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "HeiTang" }]
+
+[project.scripts]
+heitang-governance = "heitang_governance.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "skills"]
+pythonpath = ["src"]

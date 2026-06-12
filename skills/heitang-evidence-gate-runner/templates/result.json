@@ -1,0 +1,7 @@
+{
+  "name": "gate-name",
+  "status": "passed",
+  "exitcode": 0,
+  "log_head": [],
+  "log_tail": []
+}
