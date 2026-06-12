@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "heitang-codex-governance-skills"
-version = "0.1.0"
+version = "0.5.0a0"
 description = "Reusable Codex governance skills for completion audits, long-run recovery, and evidence gates."
 readme = "README.md"
 requires-python = ">=3.10"

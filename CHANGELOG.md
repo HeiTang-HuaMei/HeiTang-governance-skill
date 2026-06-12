@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0-alpha - Downloadable Executable Skill Alpha
+
+- Added local release artifact builder and verifier.
+- Added Windows local venv install and smoke scripts.
+- Added Skill Pack metadata.
+- Added downloadable skill pack installation and artifact documentation.
+
 ## 0.4.0 - Operational-hardening Alpha
 
 - Added Env Dependency Classifier runtime.

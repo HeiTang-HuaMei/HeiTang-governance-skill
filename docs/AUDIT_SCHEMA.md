@@ -18,3 +18,8 @@ Evidence gate statuses:
 - `baseline_reused`
 - `invalid_claim`
 - `not_impacted`
+
+Release artifact verification status:
+
+- `passed`
+- `failed`

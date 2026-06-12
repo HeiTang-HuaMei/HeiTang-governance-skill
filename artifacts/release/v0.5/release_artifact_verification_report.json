@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "zip": "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\dist\\HeiTang-Codex-Governance-Skills-v0.5-alpha.zip",
+  "wheel": "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\dist\\heitang_codex_governance_skills-0.5.0a0-py3-none-any.whl",
+  "sdist": "D:\\HeiTang-Codex-WorkSpace\\Project_02_HeiTang_Codex_Governance_Skills\\dist\\heitang_codex_governance_skills-0.5.0a0.tar.gz",
+  "cli_smoke": "passed",
+  "sanitized_example": "passed"
+}

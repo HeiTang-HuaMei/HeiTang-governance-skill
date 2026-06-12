@@ -18,3 +18,7 @@ These fixtures are sanitized and do not copy Project_01 business code.
 ## v0.4 Sanitized Expansion
 
 The v0.4 examples add Project_01-style but sanitized fixtures for release scope, environment blockers, Core/UI drift, and invalid completion claims. They do not read, scan, write to, or fix Project_01.
+
+## v0.5 Offline Smoke
+
+The release verifier installs the local wheel into a temporary venv and runs CLI help plus a sanitized env dependency example. No Project_01 access is used.

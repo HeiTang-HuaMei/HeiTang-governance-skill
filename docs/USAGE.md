@@ -17,3 +17,10 @@ heitang-governance check-core-ui-contract --target examples/dogfood_project_01_r
 heitang-governance classify-env-dependency --target examples/dogfood_project_01_style_env_blocked --output .tmp/env
 heitang-governance check-release-scope --target examples/dogfood_project_01_style_release_scope --output .tmp/release
 ```
+
+## Package Build
+
+```bash
+python scripts/build_release_artifact.py
+python scripts/verify_release_artifact.py
+```

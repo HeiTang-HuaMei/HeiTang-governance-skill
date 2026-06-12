@@ -4,9 +4,9 @@ Reusable governance skills distilled from Codex project-operation failure modes:
 
 This is not a business runtime project. It does not depend on HeiTang KB Forge and does not modify Project_01.
 
-Status: v0.4 operational-hardening alpha.
+Status: v0.5 downloadable executable skill alpha.
 
-This is not stable, release ready, production ready, or GitHub ready.
+This is local installable alpha and offline smoke verified alpha. It is not stable, release ready, production ready, GitHub ready, or PyPI ready.
 This repository does not scan, write to, fix, or audit Project_01.
 
 ## v0.2 Scope
@@ -36,6 +36,15 @@ heitang-governance check-workspace-memory-lock --target . --output .tmp/memory
 heitang-governance check-core-ui-contract --target examples/dogfood_project_01_readonly_audit/core_ui_contract --output .tmp/core-ui
 heitang-governance classify-env-dependency --target examples/dogfood_project_01_style_env_blocked --output .tmp/env
 heitang-governance check-release-scope --target examples/dogfood_project_01_style_release_scope --output .tmp/release
+```
+
+## Local Package
+
+```powershell
+python scripts\build_release_artifact.py
+python scripts\verify_release_artifact.py
+.\install\install_local_venv.ps1
+.\install\smoke_windows.ps1
 ```
 
 ## Validation

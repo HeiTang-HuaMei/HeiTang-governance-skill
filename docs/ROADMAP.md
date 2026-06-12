@@ -27,6 +27,12 @@
 - Runtime release scope guard.
 - Audit ledger severity, owner, next action, and due stage.
 
+## v0.5
+
+- Downloadable executable skill alpha.
+- Local wheel, sdist, and zip artifacts.
+- Offline install and smoke verification.
+
 ## Later
 
 - Richer schemas.

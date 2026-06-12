@@ -17,3 +17,9 @@ This version connects schema validation, cross-skill audit ledger, workspace mem
 Status: operational-hardening alpha.
 
 This version adds environment dependency classification, release scope guard runtime, and actionable audit ledger issues with severity and next actions. It does not touch Project_01 and is not stable, release ready, production ready, or GitHub ready.
+
+## v0.5
+
+Status: downloadable executable skill alpha.
+
+This version produces local wheel, source tarball, zip bundle, checksums, install scripts, and offline smoke verification. It does not publish, push, tag, upload to GitHub, access PyPI, or touch Project_01.

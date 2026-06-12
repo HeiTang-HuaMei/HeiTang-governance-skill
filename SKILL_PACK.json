@@ -1,0 +1,53 @@
+{
+  "name": "heitang-codex-governance-skills",
+  "display_name": "HeiTang Codex Governance Skills",
+  "version": "0.5.0-alpha",
+  "stage": "downloadable_executable_alpha",
+  "description": "Offline-installable Codex governance skill pack with auditable CLI workflows.",
+  "entrypoint": "heitang-governance",
+  "commands": [
+    "audit-completion",
+    "init-longrun",
+    "validate-longrun",
+    "append-heartbeat",
+    "run-evidence-gate",
+    "summarize-gate",
+    "judge-external-integration",
+    "plan-stability-gate",
+    "check-truth-surface",
+    "validate-report",
+    "build-audit-ledger",
+    "check-workspace-memory-lock",
+    "check-core-ui-contract",
+    "classify-env-dependency",
+    "check-release-scope"
+  ],
+  "included_skills": [
+    "heitang-codex-completion-auditor",
+    "heitang-codex-longrun-guard",
+    "heitang-evidence-gate-runner"
+  ],
+  "included_rule_packs": [
+    "external_integration_judge",
+    "stability_gate",
+    "truth_surface_sync",
+    "core_ui_contract_sync",
+    "env_dependency_classifier",
+    "test_suite_slimmer",
+    "release_scope_guard",
+    "workspace_memory_lock",
+    "workspace_migration_guard"
+  ],
+  "schemas": ["schemas/audit_ledger.schema.json"],
+  "examples": ["examples/dogfood_project_01_readonly_audit", "examples/dogfood_project_01_style_env_blocked"],
+  "offline_capable": true,
+  "network_required": false,
+  "external_api_required": false,
+  "project_01_touch_policy": "forbidden",
+  "supported_platforms": ["Windows", "local Python 3.10+"],
+  "known_limits": [
+    "Alpha package for local offline smoke validation.",
+    "Not stable, release ready, production ready, GitHub ready, or PyPI ready.",
+    "Does not scan, audit, or fix Project_01."
+  ]
+}
