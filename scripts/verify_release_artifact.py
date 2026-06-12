@@ -74,6 +74,10 @@ def verify_install(wheel: Path) -> None:
         [str(cli), "check-core-ui-contract", "--help"],
         [str(cli), "check-version-consistency", "--help"],
         [str(cli), "export-skill", "--help"],
+        [str(cli), "prepare-task", "--help"],
+        [str(cli), "checkpoint-task", "--help"],
+        [str(cli), "before-complete", "--help"],
+        [str(cli), "run-guard-profile", "--help"],
         [str(cli), "classify-env-dependency", "--target", str(ROOT / "examples" / "dogfood_project_01_style_env_blocked")],
     ]:
         run(args, ROOT)

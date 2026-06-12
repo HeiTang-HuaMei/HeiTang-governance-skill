@@ -29,4 +29,8 @@ heitang-governance check-version-consistency --target . --output artifacts/relea
 heitang-governance export-skill --target all --output dist/skills
 python scripts/build_skill_exports.py
 python scripts/verify_skill_exports.py
+heitang-governance prepare-task --profile full --task-file examples/preventive_task/task.json --output .tmp/task
+heitang-governance checkpoint-task --task-state .tmp/task --stage implementation
+heitang-governance before-complete --task-state .tmp/task
+heitang-governance run-guard-profile --profile full --task-file examples/preventive_task/task.json --output .tmp/task
 ```

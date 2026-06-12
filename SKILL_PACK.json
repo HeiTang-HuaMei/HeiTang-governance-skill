@@ -2,8 +2,8 @@
   "name": "heitang-codex-governance-skills",
   "display_name": "HeiTang Codex Governance Skills",
   "version": "0.5.0-alpha",
-  "stage": "cli_first_multi_adapter_governance_pack_alpha",
-  "description": "CLI-first governance toolkit with multi-adapter rule exports.",
+  "stage": "six_skill_preventive_core_alpha",
+  "description": "Codex and Claude Code six-skill preventive governance core.",
   "entrypoint": "heitang-governance",
   "commands": [
     "audit-completion",
@@ -21,7 +21,11 @@
     "check-core-ui-contract",
     "classify-env-dependency",
     "check-release-scope",
-    "export-skill"
+    "export-skill",
+    "prepare-task",
+    "checkpoint-task",
+    "before-complete",
+    "run-guard-profile"
   ],
   "included_skills": [
     "heitang-codex-completion-auditor",
@@ -51,7 +55,8 @@
   "pypi_ready": false,
   "supported_platforms": ["Windows", "local Python 3.10+"],
   "known_limits": [
-    "Alpha CLI toolkit with Codex-compatible, Claude-compatible, and generic rule exports.",
+    "Preventive core defaults to Full Guard Profile with all six skills.",
+    "Codex and Claude Code are mainline exports; generic is legacy/experimental.",
     "Exports are not plugins or platform-native integrations.",
     "Not stable, release ready, production ready, GitHub ready, or PyPI ready.",
     "Does not scan, audit, or fix Project_01."

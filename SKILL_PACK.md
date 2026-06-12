@@ -2,7 +2,7 @@
 
 Version: `0.5.0-alpha`
 
-Stage: `cli_first_multi_adapter_governance_pack_alpha`
+Stage: `six_skill_preventive_core_alpha`
 
 Entrypoint: `heitang-governance`
 
@@ -28,6 +28,8 @@ Included rule packs:
 
 Release flags: stable `false`, release ready `false`, GitHub ready `false`, PyPI ready `false`.
 
-Product positioning: CLI-first governance toolkit with multi-adapter rule exports.
+Product positioning: Codex + Claude Code six-skill preventive governance core.
 
 The `heitang-governance` CLI is the only real execution entrypoint. Codex, Claude, and generic folders contain rules, checklists, usage notes, and offline smoke scripts. They are not plugins or platform-native integrations.
+
+Default path: Full Guard Profile with prepare-task, checkpoint-task, before-complete, and archive lifecycle.

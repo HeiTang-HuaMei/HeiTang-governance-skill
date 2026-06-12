@@ -4,14 +4,16 @@ Reusable governance skills distilled from Codex project-operation failure modes:
 
 This is not a business runtime project. It does not depend on HeiTang KB Forge and does not modify Project_01.
 
-Status: v0.7 CLI-first multi-adapter governance pack alpha.
+Status: v0.8 Six-Skill Preventive Core alpha.
 
 This is detached zip install verified and offline executable package verified. It is not a formal release, stable, release ready, production ready, GitHub ready, or PyPI ready.
 This repository does not scan, write to, fix, or audit Project_01.
 
-Product positioning: CLI-first governance toolkit with multi-adapter rule exports.
+Product positioning: Codex + Claude Code six-skill preventive governance core.
 
 The `heitang-governance` CLI is the only real execution entrypoint. Codex-compatible, Claude-compatible, and generic exports are rules, checklists, snippets, usage notes, and offline smoke scripts. They are not plugins, IDE plugins, automatic installers, or platform-native integrations.
+
+The default Full Guard Profile prevents scope drift, false implementation claims, weak evidence, exaggerated integration, repeated pitfalls, and long-run context loss before completion.
 
 ## v0.2 Scope
 

@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 from .exporter import export_skill
+from .guards.guard_profile import get_profile
+from .guards.task_lifecycle import before_complete, checkpoint_task, prepare_task
 
 from .core import (
     append_heartbeat,
@@ -118,8 +120,25 @@ def main(argv: list[str] | None = None) -> int:
     version.add_argument("--output")
 
     export = sub.add_parser("export-skill")
-    export.add_argument("--target", choices=["codex", "claude", "generic", "all"], required=True)
+    export.add_argument("--target", choices=["codex", "claude", "claude-code", "generic", "all"], required=True)
     export.add_argument("--output", required=True)
+
+    prepare = sub.add_parser("prepare-task")
+    prepare.add_argument("--profile", default="full")
+    prepare.add_argument("--task-file", required=True)
+    prepare.add_argument("--output", required=True)
+
+    checkpoint = sub.add_parser("checkpoint-task")
+    checkpoint.add_argument("--task-state", required=True)
+    checkpoint.add_argument("--stage", required=True)
+
+    complete = sub.add_parser("before-complete")
+    complete.add_argument("--task-state", required=True)
+
+    guard_profile = sub.add_parser("run-guard-profile")
+    guard_profile.add_argument("--profile", default="full")
+    guard_profile.add_argument("--task-file", required=True)
+    guard_profile.add_argument("--output", required=True)
 
     args = parser.parse_args(argv)
     if args.action == "audit-completion":
@@ -159,6 +178,16 @@ def main(argv: list[str] | None = None) -> int:
         return emit(check_version_consistency(Path(args.target), Path(args.output) if args.output else None))
     if args.action == "export-skill":
         return emit(export_skill(args.target, Path(args.output)))
+    if args.action == "prepare-task":
+        return emit(prepare_task(args.profile, Path(args.task_file), Path(args.output)))
+    if args.action == "checkpoint-task":
+        return emit(checkpoint_task(Path(args.task_state), args.stage))
+    if args.action == "before-complete":
+        return emit(before_complete(Path(args.task_state)))
+    if args.action == "run-guard-profile":
+        if get_profile(args.profile)["status"] != "passed":
+            return emit(get_profile(args.profile))
+        return emit(prepare_task(args.profile, Path(args.task_file), Path(args.output)))
     return 2
 
 

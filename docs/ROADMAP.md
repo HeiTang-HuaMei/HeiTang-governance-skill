@@ -46,6 +46,12 @@
 - Codex-compatible, Claude-compatible, and generic rule export folders.
 - Export manifests, checksums, and verification.
 
+## v0.8
+
+- Six-Skill Preventive Core alpha.
+- Full Guard Profile as default.
+- Task lifecycle commands and QA-grade completion gate.
+
 ## Later
 
 - Richer schemas.

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["task_id","levels","qa_grade"],"properties":{"task_id":{"type":"string"},"levels":{"type":"array"},"qa_grade":{"type":"boolean"}}}

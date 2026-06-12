@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 - Six-Skill Preventive Core Alpha
+
+- Added Full Guard Profile with six preventive governance skills.
+- Added prepare-task, checkpoint-task, before-complete, and run-guard-profile.
+- Added QA-grade test planning, interruption recovery, integration boundaries, and pitfall memory.
+- Updated Codex and Claude Code exports for the preventive lifecycle.
+
 ## 0.7.0 - CLI-first Multi-Adapter Governance Pack Alpha
 
 - Added Codex-compatible, Claude-compatible, and generic agent rule exports.

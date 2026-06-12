@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["task_id","goal","enabled_skills","required_evidence","scope_lock","longrun"],"properties":{"task_id":{"type":"string"},"goal":{"type":"string"},"enabled_skills":{"type":"array"},"required_evidence":{"type":"array"},"scope_lock":{"type":"object"},"longrun":{"type":"object"}}}

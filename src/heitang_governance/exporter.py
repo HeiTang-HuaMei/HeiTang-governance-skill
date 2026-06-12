@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 
-TARGETS = ("codex", "claude", "generic")
+TARGETS = ("codex", "claude-code", "generic")
 FORBIDDEN_POLICY = (
     "Forbidden project policy: never enter, scan, read, modify, synchronize, "
     "or write outputs into projects explicitly marked forbidden. "
@@ -38,6 +38,10 @@ def _resources(root: Path) -> None:
     }
     for name, text in resources.items():
         _write(root / "resources" / name, text)
+    _write(root / "resources" / "six_skills" / "README.md", "# Six Skills\n\nLongRun, Scope & Plan Lock, Implementation Reality, Evidence & Test Gate, Integration Boundary, and Pitfall Memory.\n")
+    _write(root / "resources" / "guard_profiles" / "full.md", "# Full Guard Profile\n\nApply all six skills before implementation.\n")
+    _write(root / "resources" / "task_lifecycle" / "lifecycle.md", "# Task Lifecycle\n\nRun prepare-task, checkpoint-task, and before-complete.\n")
+    _write(root / "resources" / "pitfalls" / "core.md", "# Core Pitfalls\n\nBlock oral completion, fake integration, status confusion, scope drift, context loss, and forbidden-project touch.\n")
 
 
 def _smoke_script(root: Path) -> None:
@@ -54,7 +58,9 @@ def _codex(root: Path) -> None:
         "# HeiTang Governance Codex Rule Adapter\n\n"
         f"{CLI_POSITIONING}\n\n"
         "Do not claim completion without executable evidence. Classify integration as `real_integration`, `reference_only`, "
-        "`needs_strengthening`, or `invalid_claim`. Preserve evidence and respect forbidden project boundaries.\n",
+        "`needs_strengthening`, or `invalid_claim`. Preserve evidence and respect forbidden project boundaries.\n\n"
+        "Before starting implementation, apply Full Guard Profile. Before claiming completion, run the `before-complete` gate. "
+        "Use checkpoint protocol for long-running tasks.\n",
     )
     _write(
         root / "AGENTS.snippet.md",
@@ -72,12 +78,14 @@ def _codex(root: Path) -> None:
 def _claude(root: Path) -> None:
     _write(
         root / "SKILL.md",
-        "---\nname: heitang-governance-claude-skill\ndescription: Trigger when auditing completion claims, evidence, integration truth, long tasks, or release scope.\n---\n\n"
-        "# HeiTang Governance Claude Rule Adapter\n\n"
+        "---\nname: heitang-governance-claude-code-skill\ndescription: Trigger before and during coding tasks to apply the six-skill preventive lifecycle.\n---\n\n"
+        "# HeiTang Governance Claude Code Rule Adapter\n\n"
         f"{CLI_POSITIONING}\n\n{FORBIDDEN_POLICY}\n\n"
-        "Use local resources only. Never convert deferred or environment-blocked work into passed.\n",
+        "Use HeiTang Governance Skills before and during coding tasks. Apply `prepare-task`, `checkpoint-task`, and `before-complete`. "
+        "Do not treat this as a plugin or cloud service. Never convert deferred or environment-blocked work into passed.\n",
     )
-    _write(root / "README.md", "# Claude-Compatible Rule Export\n\nThis is not a plugin, automatic installer, or native runtime integration. Use the folder as local rules and run the `heitang-governance` CLI manually.\n")
+    _write(root / "CLAUDE.snippet.md", "# Claude Code Governance Rules\n\nApply Full Guard Profile before implementation. Use prepare-task, checkpoint-task, and before-complete. Project_01 touch policy: forbidden.\n")
+    _write(root / "README.md", "# Claude Code-Compatible Rule Export\n\nThis is not a plugin, cloud service, automatic installer, or native runtime integration. Use the folder as local rules and run the `heitang-governance` CLI manually.\n")
     _resources(root)
     _smoke_script(root)
 
@@ -95,18 +103,20 @@ def _generic(root: Path) -> None:
     _write(root / "RULES.md", rules)
     _write(root / "GOVERNANCE_PROMPT.md", "# Governance Prompt\n\nAudit claims against files, tests, entrypoints, evidence, ledgers, environment status, and release scope.\n")
     _write(root / "CHECKLIST.md", "# Checklist\n\n- Verify completion evidence.\n- Preserve gate outputs.\n- Respect forbidden paths.\n- Report blockers and next actions.\n")
-    _write(root / "README.md", "# Generic Agent Rule Export\n\nUse as copied rules with Cursor, Windsurf, Cline, Roo, OpenClaw, or custom local agents. This is not a plugin. Run the `heitang-governance` CLI manually for real execution.\n")
+    _write(root / "README.md", "# Generic Agent Rule Export (Legacy/Experimental)\n\nGeneric is retained for v0.7 compatibility and is not a v1.0 mainline target. Use as copied rules only. This is not a plugin.\n")
     _resources(root)
     _smoke_script(root)
 
 
 def export_skill(target: str, output: Path) -> dict:
+    aliases = {"claude": "claude-code"}
+    target = aliases.get(target, target)
     if target not in {*TARGETS, "all"}:
         return {"status": "failed", "errors": [f"unsupported target: {target}"]}
     selected = TARGETS if target == "all" else (target,)
     layouts = {
         "codex": ("heitang-governance-codex-skill", _codex),
-        "claude": ("heitang-governance-claude-skill", _claude),
+        "claude-code": ("heitang-governance-claude-code-skill", _claude),
         "generic": ("heitang-governance-agent-skill", _generic),
     }
     exported = []
@@ -129,7 +139,7 @@ def build_export_manifest(output: Path, manifest_json: Path, manifest_md: Path) 
         "supported_targets": list(TARGETS),
         "exported_at": int(time.time()),
         "source_version": "0.5.0a0",
-        "skill_pack_stage": "cli_first_multi_adapter_governance_pack_alpha",
+        "skill_pack_stage": "six_skill_preventive_core_alpha",
         "files": files,
         "checksums": {item["path"]: item["sha256"] for item in files},
         "offline_capable": True,
@@ -140,7 +150,7 @@ def build_export_manifest(output: Path, manifest_json: Path, manifest_md: Path) 
         "known_limits": ["Alpha rule export", "Not a plugin", "No platform-native integration", "No external project writes"],
     }
     manifest_json.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    lines = ["# Adapter Rule Export Manifest", "", "Stage: `cli_first_multi_adapter_governance_pack_alpha`", "", "## Files"]
+    lines = ["# Adapter Rule Export Manifest", "", "Stage: `six_skill_preventive_core_alpha`", "", "## Files"]
     lines.extend(f"- `{item['path']}` `{item['sha256']}`" for item in files)
     manifest_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return manifest

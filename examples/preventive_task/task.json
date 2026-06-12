@@ -1,0 +1,15 @@
+{
+  "task_id": "preventive-example",
+  "goal": "Add a local governance capability with evidence",
+  "version": "v0.8",
+  "boundaries": ["Project_02 only"],
+  "allowed_scope": ["src", "tests", "docs"],
+  "forbidden_scope": ["Project_01", "push", "tag", "release"],
+  "forbidden_projects": ["Project_01"],
+  "forbidden_actions": ["git push", "git tag", "release", "external API"],
+  "next_allowed_stage": "implementation",
+  "disallowed_claims": ["stable", "release_ready", "accepted"],
+  "high_risks": ["oral completion", "weak tests", "scope drift"],
+  "required_evidence": ["implementation", "entrypoint", "tests", "exitcode", "log_or_report"],
+  "completion_definition": ["all six guards pass", "before-complete passes"]
+}

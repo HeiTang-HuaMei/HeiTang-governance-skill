@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["profile_id","enabled_skills","default","mode","lifecycle"],"properties":{"profile_id":{"type":"string"},"enabled_skills":{"type":"array"},"default":{"type":"boolean"},"mode":{"enum":["preventive"]},"lifecycle":{"type":"array"}}}

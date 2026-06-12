@@ -24,4 +24,4 @@ def test_local_rc_checklist_exists():
 
 def test_skill_pack_stage_is_supported_export_stage():
     text = Path("SKILL_PACK.json").read_text(encoding="utf-8")
-    assert '"stage": "cli_first_multi_adapter_governance_pack_alpha"' in text
+    assert '"stage": "six_skill_preventive_core_alpha"' in text

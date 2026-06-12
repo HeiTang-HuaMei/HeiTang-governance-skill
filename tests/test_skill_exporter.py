@@ -12,7 +12,7 @@ def test_export_codex(tmp_path):
 
 def test_export_claude(tmp_path):
     export_skill("claude", tmp_path)
-    assert (tmp_path / "claude" / "heitang-governance-claude-skill" / "README.md").exists()
+    assert (tmp_path / "claude-code" / "heitang-governance-claude-code-skill" / "README.md").exists()
 
 
 def test_export_generic(tmp_path):
@@ -84,12 +84,12 @@ def test_manifest_policy_flags(tmp_path):
     assert manifest["offline_capable"] is True
     assert manifest["network_required"] is False
     assert manifest["project_01_touch_policy"] == "forbidden"
-    assert manifest["skill_pack_stage"] == "cli_first_multi_adapter_governance_pack_alpha"
+    assert manifest["skill_pack_stage"] == "six_skill_preventive_core_alpha"
 
 
 def test_every_export_declares_cli_and_project_policy(tmp_path):
     export_skill("all", tmp_path)
-    for target in ["codex", "claude", "generic"]:
+    for target in ["codex", "claude-code", "generic"]:
         texts = "\n".join(path.read_text(encoding="utf-8") for path in (tmp_path / target).rglob("*.md"))
         assert "heitang-governance" in texts
         assert "Project_01 touch policy: forbidden" in texts

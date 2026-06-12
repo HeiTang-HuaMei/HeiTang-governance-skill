@@ -35,3 +35,9 @@ This version verifies detached zip installation, version consistency, artifact r
 Status: CLI-first multi-adapter governance pack alpha.
 
 This version exports local governance rules for Codex, Claude, and generic vibe coding agents. The CLI remains the only executable entrypoint. Adapter folders are not plugins or native integrations.
+
+## v0.8
+
+Status: Six-Skill Preventive Core alpha.
+
+This version shifts from post-hoc auditing to preventive task governance across prepare, checkpoint, before-complete, and archive lifecycle stages. Codex and Claude Code are the mainline exports; generic remains legacy/experimental.

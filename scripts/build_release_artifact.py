@@ -86,7 +86,7 @@ def write_manifest(rows: list[dict]) -> None:
         "name": "HeiTang-Codex-Governance-Skills",
         "version": "0.5-alpha",
         "package_version": "0.5.0a0",
-        "stage": "cli_first_multi_adapter_governance_pack_alpha",
+        "stage": "six_skill_preventive_core_alpha",
         "artifacts": rows,
         "offline_capable": True,
         "network_required": False,
@@ -97,7 +97,7 @@ def write_manifest(rows: list[dict]) -> None:
         "project_01_touch_policy": "forbidden",
     }
     (DIST / "RELEASE_ARTIFACT_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    lines = ["# Release Artifact Manifest", "", "Stage: `cli_first_multi_adapter_governance_pack_alpha`", "", "## Artifacts"]
+    lines = ["# Release Artifact Manifest", "", "Stage: `six_skill_preventive_core_alpha`", "", "## Artifacts"]
     lines.extend(f"- `{row['file']}` `{row['sha256']}`" for row in rows)
     (DIST / "RELEASE_ARTIFACT_MANIFEST.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

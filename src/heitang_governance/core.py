@@ -800,7 +800,7 @@ def check_version_consistency(target: Path, output: Path | None = None) -> dict:
     if package_version and init_version and package_version != init_version:
         errors.append("pyproject and package __version__ mismatch")
     if skill_pack:
-        if skill_pack.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha", "cli_first_multi_adapter_governance_pack_alpha"}:
+        if skill_pack.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha", "cli_first_multi_adapter_governance_pack_alpha", "six_skill_preventive_core_alpha"}:
             errors.append("SKILL_PACK stage is invalid for v0.5/v0.6/v0.7")
         for key in ["stable", "release_ready", "github_ready", "pypi_ready"]:
             if skill_pack.get(key) is not False:
@@ -811,7 +811,7 @@ def check_version_consistency(target: Path, output: Path | None = None) -> dict:
     if manifest:
         if manifest.get("package_version") and package_version and manifest["package_version"] != package_version:
             errors.append("release artifact manifest package version mismatch")
-        if manifest.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha", "cli_first_multi_adapter_governance_pack_alpha"}:
+        if manifest.get("stage") not in {"downloadable_executable_alpha", "local_rc_hardening_alpha", "cli_first_multi_adapter_governance_pack_alpha", "six_skill_preventive_core_alpha"}:
             errors.append("release artifact manifest stage mismatch")
 
     document_text = "\n".join(path.read_text(encoding="utf-8") for path in required_docs if path.exists()).lower()

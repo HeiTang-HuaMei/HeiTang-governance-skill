@@ -2,7 +2,7 @@
   "status": "passed",
   "targets": [
     "codex",
-    "claude",
+    "claude-code",
     "generic"
   ],
   "frontmatter": "passed",

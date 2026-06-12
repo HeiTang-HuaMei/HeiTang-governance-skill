@@ -10,7 +10,7 @@ OUTPUT = ROOT / "dist" / "skills"
 REPORT_DIR = ROOT / "artifacts" / "skill_exports" / "v0.7"
 TARGETS = {
     "codex": "heitang-governance-codex-skill",
-    "claude": "heitang-governance-claude-skill",
+    "claude-code": "heitang-governance-claude-code-skill",
     "generic": "heitang-governance-agent-skill",
 }
 NETWORK_MARKERS = ["invoke-webrequest", "curl ", "wget ", "http://", "https://"]
