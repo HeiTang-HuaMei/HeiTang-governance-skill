@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 - Auditable-loop Alpha
+
+- Added strict lightweight report validation.
+- Added cross-skill audit ledger builder.
+- Added Workspace Memory Lock runtime.
+- Added Core UI Contract Sync runtime.
+- Added readonly dogfood audit fixture with expected reports.
+
 ## 0.2.0 - Dogfood-ready Alpha
 
 - Strengthened Completion Auditor with seven-layer reports.

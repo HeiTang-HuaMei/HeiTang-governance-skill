@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "project_id",
+    "audit_id",
+    "target_path",
+    "skills_invoked",
+    "reports",
+    "final_verdict",
+    "blocking_issues",
+    "non_blocking_warnings",
+    "evidence_paths",
+    "status_taxonomy",
+    "generated_at"
+  ],
+  "properties": {
+    "project_id": {"type": "string"},
+    "audit_id": {"type": "string"},
+    "target_path": {"type": "string"},
+    "skills_invoked": {"type": "array"},
+    "reports": {"type": "array"},
+    "final_verdict": {"enum": ["accepted", "accepted_with_warnings", "needs_fix", "blocked_by_environment", "invalid_claim"]},
+    "blocking_issues": {"type": "array"},
+    "non_blocking_warnings": {"type": "array"},
+    "evidence_paths": {"type": "array"},
+    "status_taxonomy": {"type": "array"},
+    "generated_at": {"type": "integer"}
+  }
+}

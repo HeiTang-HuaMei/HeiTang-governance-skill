@@ -1,9 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
-  "required": ["status", "updated_at"],
+  "required": ["task_id", "status", "current_item", "next_action", "completed_steps", "pending_steps", "known_blockers", "updated_at"],
   "properties": {
+    "task_id": {"type": "string"},
     "status": {"type": "string"},
+    "current_item": {"type": "string"},
+    "next_action": {"type": "string"},
+    "completed_steps": {"type": "array"},
+    "pending_steps": {"type": "array"},
+    "known_blockers": {"type": "array"},
     "updated_at": {"type": "integer"}
   }
 }

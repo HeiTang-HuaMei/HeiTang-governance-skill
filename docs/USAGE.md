@@ -10,4 +10,8 @@ heitang-governance check-truth-surface --target .
 heitang-governance append-heartbeat --state-dir .tmp/longrun --phase resume --status recovered
 heitang-governance summarize-gate --gate-dir .evidence_gate
 heitang-governance plan-stability-gate --change-manifest examples/stability/change_manifest.json --output .tmp/stability
+heitang-governance validate-report --report report.json --schema schema.json
+heitang-governance build-audit-ledger --reports examples/dogfood_project_01_readonly_audit/expected --output .tmp/ledger
+heitang-governance check-workspace-memory-lock --target . --output .tmp/memory
+heitang-governance check-core-ui-contract --target examples/dogfood_project_01_readonly_audit/core_ui_contract --output .tmp/core-ui
 ```

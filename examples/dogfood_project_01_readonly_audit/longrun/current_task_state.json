@@ -1,0 +1,10 @@
+{
+  "task_id": "readonly-audit",
+  "status": "active",
+  "current_item": "assemble audit ledger",
+  "next_action": "validate expected reports",
+  "completed_steps": ["collect fixtures"],
+  "pending_steps": ["build audit ledger"],
+  "known_blockers": [],
+  "updated_at": 0
+}

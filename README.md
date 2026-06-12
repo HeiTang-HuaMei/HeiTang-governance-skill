@@ -4,7 +4,9 @@ Reusable governance skills distilled from Codex project-operation failure modes:
 
 This is not a business runtime project. It does not depend on HeiTang KB Forge and does not modify Project_01.
 
-Status: v0.2 dogfood-ready alpha.
+Status: v0.3 auditable-loop alpha.
+
+This is not stable, release ready, production ready, or GitHub ready.
 
 ## v0.2 Scope
 
@@ -27,6 +29,10 @@ heitang-governance check-truth-surface --target .
 heitang-governance append-heartbeat --state-dir .tmp/longrun --phase resume --status recovered
 heitang-governance summarize-gate --gate-dir .evidence_gate
 heitang-governance plan-stability-gate --change-manifest examples/stability/change_manifest.json --output .tmp/stability
+heitang-governance validate-report --report report.json --schema schema.json
+heitang-governance build-audit-ledger --reports examples/dogfood_project_01_readonly_audit/expected --output .tmp/ledger
+heitang-governance check-workspace-memory-lock --target . --output .tmp/memory
+heitang-governance check-core-ui-contract --target examples/dogfood_project_01_readonly_audit/core_ui_contract --output .tmp/core-ui
 ```
 
 ## Validation

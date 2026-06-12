@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["status", "missing", "errors", "warnings"],
+  "properties": {
+    "status": {"enum": ["passed", "failed", "needs_fix"]},
+    "missing": {"type": "array"},
+    "errors": {"type": "array"},
+    "warnings": {"type": "array"}
+  }
+}

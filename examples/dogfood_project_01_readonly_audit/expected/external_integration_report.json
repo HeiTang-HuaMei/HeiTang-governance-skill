@@ -1,0 +1,10 @@
+{
+  "status": "reference_only",
+  "layers": {
+    "L1_registry": true,
+    "L2_contract_inclusion": true,
+    "L3_capability_fusion": false,
+    "L4_full_runtime_integration": false
+  },
+  "reasons": ["Readonly audit records external decision without runtime attachment."]
+}

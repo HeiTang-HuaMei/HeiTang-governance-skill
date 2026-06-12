@@ -5,3 +5,9 @@
 Status: dogfood-ready alpha.
 
 This version strengthens the Phase 1 skeleton into runnable governance skills. It is not stable, release ready, GitHub ready, production ready, or a claim that all possible rule packs are complete.
+
+## v0.3
+
+Status: auditable-loop alpha.
+
+This version connects schema validation, cross-skill audit ledger, workspace memory lock, and core/UI contract sync into one auditable loop. It is not stable, release ready, production ready, or GitHub ready.

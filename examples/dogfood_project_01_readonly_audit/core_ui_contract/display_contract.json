@@ -1,0 +1,4 @@
+{
+  "id": "display-001",
+  "source_trace": ["core-evidence-001", "ui-fixture-001", "asset-001"]
+}

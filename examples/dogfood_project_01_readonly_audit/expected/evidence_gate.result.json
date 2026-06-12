@@ -1,0 +1,8 @@
+{
+  "name": "readonly-smoke",
+  "status": "passed",
+  "exitcode": 0,
+  "baseline_id": null,
+  "log_head": ["readonly fixture smoke passed"],
+  "log_tail": ["readonly fixture smoke passed"]
+}

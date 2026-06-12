@@ -7,12 +7,16 @@ from pathlib import Path
 from .core import (
     append_heartbeat,
     audit_completion,
+    build_audit_ledger,
+    check_core_ui_contract,
     check_truth_surface,
+    check_workspace_memory_lock,
     init_longrun,
     judge_external_integration,
     plan_stability_gate,
     run_evidence_gate,
     summarize_gate,
+    validate_report,
     validate_longrun,
 )
 
@@ -81,6 +85,22 @@ def main(argv: list[str] | None = None) -> int:
     truth.add_argument("--target", required=True)
     truth.add_argument("--output")
 
+    report = sub.add_parser("validate-report")
+    report.add_argument("--report", required=True)
+    report.add_argument("--schema", required=True)
+
+    ledger = sub.add_parser("build-audit-ledger")
+    ledger.add_argument("--reports", required=True)
+    ledger.add_argument("--output", required=True)
+
+    memory = sub.add_parser("check-workspace-memory-lock")
+    memory.add_argument("--target", required=True)
+    memory.add_argument("--output")
+
+    core_ui = sub.add_parser("check-core-ui-contract")
+    core_ui.add_argument("--target", required=True)
+    core_ui.add_argument("--output")
+
     args = parser.parse_args(argv)
     if args.action == "audit-completion":
         return emit(audit_completion(Path(args.target), Path(args.output) if args.output else None))
@@ -103,6 +123,14 @@ def main(argv: list[str] | None = None) -> int:
         return emit(plan_stability_gate(Path(args.change_manifest), Path(args.output)))
     if args.action == "check-truth-surface":
         return emit(check_truth_surface(Path(args.target), Path(args.output) if args.output else None))
+    if args.action == "validate-report":
+        return emit(validate_report(Path(args.report), Path(args.schema)))
+    if args.action == "build-audit-ledger":
+        return emit(build_audit_ledger(Path(args.reports), Path(args.output)))
+    if args.action == "check-workspace-memory-lock":
+        return emit(check_workspace_memory_lock(Path(args.target), Path(args.output) if args.output else None))
+    if args.action == "check-core-ui-contract":
+        return emit(check_core_ui_contract(Path(args.target), Path(args.output) if args.output else None))
     return 2
 
 

@@ -1,0 +1,14 @@
+{
+  "status": "real_integration",
+  "layers": {
+    "L1_docs": true,
+    "L2_data": true,
+    "L3_implementation": true,
+    "L4_entrypoint": true,
+    "L5_tests": true,
+    "L6_evidence": true,
+    "L7_governance": true
+  },
+  "reasons": ["Sanitized readonly fixture has all seven layers."],
+  "target": "examples/dogfood_project_01_readonly_audit"
+}

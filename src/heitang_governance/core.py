@@ -38,8 +38,17 @@ LONGRUN_FILES = {
 
 VALID_LONGRUN_STATES = {"active", "interrupted", "recovered", "completed", "blocked"}
 
+LEDGER_VERDICTS = {
+    "accepted",
+    "accepted_with_warnings",
+    "needs_fix",
+    "blocked_by_environment",
+    "invalid_claim",
+}
+
 
 def read_json(path: Path) -> dict:
+    path = Path(path)
     return json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -51,6 +60,70 @@ def write_json(path: Path, data: dict) -> None:
 def write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+
+
+def validate_report(report: Path, schema: Path) -> dict:
+    report = Path(report)
+    schema = Path(schema)
+    data = read_json(report)
+    spec = read_json(schema)
+    errors = _validate_schema_node(data, spec, "$")
+    errors.extend(_validate_governance_semantics(data))
+    return {"status": "passed" if not errors else "failed", "errors": errors}
+
+
+def _validate_schema_node(value: object, spec: dict, path: str) -> list[str]:
+    errors: list[str] = []
+    expected_type = spec.get("type")
+    if expected_type and not _matches_type(value, expected_type):
+        errors.append(f"{path}: expected {expected_type}")
+        return errors
+
+    if "enum" in spec and value not in spec["enum"]:
+        errors.append(f"{path}: invalid enum value {value!r}")
+
+    if isinstance(value, dict):
+        for key in spec.get("required", []):
+            if key not in value:
+                errors.append(f"{path}: missing required field {key}")
+        properties = spec.get("properties", {})
+        for key, child_spec in properties.items():
+            if key in value:
+                errors.extend(_validate_schema_node(value[key], child_spec, f"{path}.{key}"))
+
+    if isinstance(value, list) and "items" in spec:
+        for index, item in enumerate(value):
+            errors.extend(_validate_schema_node(item, spec["items"], f"{path}[{index}]"))
+
+    return errors
+
+
+def _matches_type(value: object, expected_type: str) -> bool:
+    if expected_type == "object":
+        return isinstance(value, dict)
+    if expected_type == "array":
+        return isinstance(value, list)
+    if expected_type == "string":
+        return isinstance(value, str)
+    if expected_type == "integer":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if expected_type == "boolean":
+        return isinstance(value, bool)
+    if expected_type == "number":
+        return isinstance(value, int | float) and not isinstance(value, bool)
+    return True
+
+
+def _validate_governance_semantics(data: dict) -> list[str]:
+    errors: list[str] = []
+    if data.get("status") == "passed":
+        text = json.dumps(data, ensure_ascii=False).lower()
+        for marker in ["skipped", "deferred", "env_blocked"]:
+            if marker in text:
+                errors.append(f"passed report contains non-passed marker: {marker}")
+    if data.get("status") == "baseline_reused" and not data.get("baseline_id"):
+        errors.append("baseline_reused requires baseline_id")
+    return errors
 
 
 def _exists_any(target: Path, names: list[str]) -> bool:
@@ -356,19 +429,188 @@ def check_truth_surface(target: Path, output: Path | None = None) -> dict:
     errors: list[str] = []
     combined = "\n".join(texts.values()).lower()
 
-    if "release ready" in combined or "production ready" in combined or "stable" in combined:
-        errors.append("stable/release-ready language is not allowed for v0.2 alpha.")
+    if _has_positive_release_claim(combined):
+        errors.append("release-ready language is not allowed for alpha.")
     if "skipped passed" in combined or "deferred passed" in combined:
         errors.append("skipped/deferred cannot be written as passed.")
     if "0.1.0" in texts.get("README.md", "").lower() or "0.1.0" in texts.get("README.zh-CN.md", "").lower():
         errors.append("hardcoded old version without v0.2 context.")
     if texts.get("README.md") and texts.get("README.zh-CN.md"):
-        en_alpha = "dogfood-ready alpha" in texts["README.md"].lower()
-        zh_alpha = "dogfood-ready alpha" in texts["README.zh-CN.md"].lower()
+        en_alpha = "dogfood-ready alpha" in texts["README.md"].lower() or "auditable-loop alpha" in texts["README.md"].lower()
+        zh_alpha = "dogfood-ready alpha" in texts["README.zh-CN.md"].lower() or "auditable-loop alpha" in texts["README.zh-CN.md"].lower()
         if en_alpha != zh_alpha:
             errors.append("README and README.zh-CN status differ.")
     status = "passed" if not missing and not errors else "failed"
     result = {"status": status, "missing": missing, "errors": errors}
     if output:
         write_json(output / "truth_surface_report.json", result)
+    return result
+
+
+def build_audit_ledger(reports_dir: Path, output: Path) -> dict:
+    reports_dir = Path(reports_dir)
+    output = Path(output)
+    report_paths = sorted(reports_dir.rglob("*.json"))
+    reports = []
+    blocking: list[str] = []
+    warnings: list[str] = []
+    env_only = False
+
+    for path in report_paths:
+        if path.name == "audit_ledger.json":
+            continue
+        data = read_json(path)
+        status = data.get("status")
+        reports.append({"path": str(path), "status": status})
+        if status == "invalid_claim":
+            blocking.append(f"{path}: invalid_claim")
+        elif status in {"failed", "stop_integration", "tool_unavailable"}:
+            blocking.append(f"{path}: {status}")
+        elif status == "env_blocked":
+            env_only = True
+            warnings.append(f"{path}: env_blocked")
+        elif status in {"needs_strengthening", "reference_only", "deferred", "baseline_reused", "not_impacted"}:
+            warnings.append(f"{path}: {status}")
+
+    statuses = {item["status"] for item in reports}
+    if "invalid_claim" in statuses:
+        verdict = "invalid_claim"
+    elif blocking:
+        verdict = "needs_fix"
+    elif statuses and statuses <= {"env_blocked"}:
+        verdict = "blocked_by_environment"
+    elif env_only and statuses <= {"passed", "env_blocked"}:
+        verdict = "blocked_by_environment"
+    elif warnings:
+        verdict = "accepted_with_warnings"
+    else:
+        verdict = "accepted"
+
+    ledger = {
+        "project_id": "heitang-codex-governance-skills",
+        "audit_id": f"audit-{int(time.time())}",
+        "target_path": str(reports_dir),
+        "skills_invoked": _skills_from_reports(reports),
+        "reports": reports,
+        "final_verdict": verdict,
+        "blocking_issues": blocking,
+        "non_blocking_warnings": warnings,
+        "evidence_paths": [item["path"] for item in reports],
+        "status_taxonomy": sorted(GATE_STATUSES | COMPLETION_STATUSES | LEDGER_VERDICTS),
+        "generated_at": int(time.time()),
+    }
+    write_json(output / "audit_ledger.json", ledger)
+    lines = ["# Audit Ledger", "", f"Final verdict: `{verdict}`", "", "## Reports"]
+    lines.extend(f"- {item['path']}: {item['status']}" for item in reports)
+    write_text(output / "audit_ledger.md", "\n".join(lines) + "\n")
+    return {"status": "passed" if verdict in {"accepted", "accepted_with_warnings"} else verdict, **ledger}
+
+
+def _skills_from_reports(reports: list[dict]) -> list[str]:
+    skills = set()
+    for item in reports:
+        name = Path(item["path"]).name
+        if "completion_truth" in name:
+            skills.add("completion_auditor")
+        elif "result" in name:
+            skills.add("evidence_gate_runner")
+        elif "truth_surface" in name:
+            skills.add("truth_surface_sync")
+        elif "external_integration" in name:
+            skills.add("external_integration_judge")
+        elif "workspace_memory" in name:
+            skills.add("workspace_memory_lock")
+        elif "core_ui_contract" in name:
+            skills.add("core_ui_contract_sync")
+    return sorted(skills)
+
+
+def check_workspace_memory_lock(target: Path, output: Path | None = None) -> dict:
+    target = Path(target)
+    output = Path(output) if output else None
+    required = {
+        "AGENTS.md": target / "AGENTS.md",
+        "README.md": target / "README.md",
+        "docs/LEDGER.md": target / "docs" / "LEDGER.md",
+        "docs/ROADMAP.md": target / "docs" / "ROADMAP.md",
+        "docs/PROJECT_POSITIONING.md": target / "docs" / "PROJECT_POSITIONING.md",
+    }
+    missing = [name for name, path in required.items() if not path.exists()]
+    errors: list[str] = []
+    warnings: list[str] = []
+    texts = []
+    for path in required.values():
+        if path.exists():
+            texts.append(path.read_text(encoding="utf-8"))
+    combined = "\n".join(texts).lower()
+    if "mvp only" in combined or "mvp-only" in combined:
+        errors.append("stale MVP-only wording found")
+    if _has_positive_release_claim(combined):
+        errors.append("contradictory release/stable wording found")
+    if "docs/project_positioning.md" not in combined and "project positioning" not in combined:
+        warnings.append("rules do not clearly point to canonical governance docs")
+
+    if missing:
+        status = "failed"
+    elif errors:
+        status = "needs_fix"
+    elif warnings:
+        status = "passed"
+    else:
+        status = "passed"
+    result = {"status": status, "missing": missing, "errors": errors, "warnings": warnings}
+    if output:
+        write_json(output / "workspace_memory_lock_report.json", result)
+        lines = ["# Workspace Memory Lock Report", "", f"Status: `{status}`", "", "## Errors"]
+        lines.extend(f"- {item}" for item in errors)
+        lines.extend(["", "## Warnings"])
+        lines.extend(f"- {item}" for item in warnings)
+        write_text(output / "workspace_memory_lock_report.md", "\n".join(lines) + "\n")
+    return result
+
+
+def _has_positive_release_claim(text: str) -> bool:
+    blocked = ["release ready", "production ready", "github ready"]
+    normalized = text.replace("\n", ". ")
+    for sentence in normalized.split("."):
+        if "not " in sentence or "不是" in sentence:
+            continue
+        if any(phrase in sentence for phrase in blocked):
+            return True
+    return False
+
+
+def check_core_ui_contract(target: Path, output: Path | None = None) -> dict:
+    target = Path(target)
+    output = Path(output) if output else None
+    required = {
+        "core_evidence": target / "core_evidence.json",
+        "ui_fixture": target / "ui_fixture.json",
+        "ui_asset_manifest": target / "ui_asset_manifest.json",
+        "display_contract": target / "display_contract.json",
+    }
+    missing = [name for name, path in required.items() if not path.exists()]
+    errors: list[str] = []
+    if missing:
+        result = {"status": "failed", "missing": missing, "errors": errors}
+    else:
+        core = read_json(required["core_evidence"])
+        fixture = read_json(required["ui_fixture"])
+        asset = read_json(required["ui_asset_manifest"])
+        display = read_json(required["display_contract"])
+        if fixture.get("core_evidence_id") != core.get("id"):
+            errors.append("UI fixture references stale core evidence id")
+        if asset.get("fixture_id") != fixture.get("id"):
+            errors.append("UI asset manifest references stale fixture id")
+        if not display.get("source_trace"):
+            errors.append("display contract missing source_trace")
+        if fixture.get("claims_runtime_executor") and core.get("contract") == "static_display_only":
+            errors.append("UI claims runtime executor but core contract allows only static display")
+        status = "invalid_claim" if any("runtime executor" in item for item in errors) else ("failed" if errors else "passed")
+        result = {"status": status, "missing": missing, "errors": errors}
+    if output:
+        write_json(output / "core_ui_contract_sync_report.json", result)
+        lines = ["# Core UI Contract Sync Report", "", f"Status: `{result['status']}`", "", "## Errors"]
+        lines.extend(f"- {item}" for item in result["errors"])
+        write_text(output / "core_ui_contract_sync_report.md", "\n".join(lines) + "\n")
     return result

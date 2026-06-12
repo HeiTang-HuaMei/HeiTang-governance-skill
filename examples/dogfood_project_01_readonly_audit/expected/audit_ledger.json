@@ -1,0 +1,34 @@
+{
+  "project_id": "heitang-codex-governance-skills",
+  "audit_id": "audit-readonly-fixture",
+  "target_path": "examples/dogfood_project_01_readonly_audit/expected",
+  "skills_invoked": [
+    "completion_auditor",
+    "core_ui_contract_sync",
+    "evidence_gate_runner",
+    "external_integration_judge",
+    "truth_surface_sync",
+    "workspace_memory_lock"
+  ],
+  "reports": [
+    {"path": "completion_truth_report.json", "status": "real_integration"},
+    {"path": "core_ui_contract_sync_report.json", "status": "passed"},
+    {"path": "evidence_gate.result.json", "status": "passed"},
+    {"path": "external_integration_report.json", "status": "reference_only"},
+    {"path": "truth_surface_report.json", "status": "passed"},
+    {"path": "workspace_memory_lock_report.json", "status": "passed"}
+  ],
+  "final_verdict": "accepted_with_warnings",
+  "blocking_issues": [],
+  "non_blocking_warnings": ["external integration remains reference_only in readonly fixture"],
+  "evidence_paths": [
+    "completion_truth_report.json",
+    "core_ui_contract_sync_report.json",
+    "evidence_gate.result.json",
+    "external_integration_report.json",
+    "truth_surface_report.json",
+    "workspace_memory_lock_report.json"
+  ],
+  "status_taxonomy": ["accepted", "accepted_with_warnings", "needs_fix", "blocked_by_environment", "invalid_claim"],
+  "generated_at": 0
+}
